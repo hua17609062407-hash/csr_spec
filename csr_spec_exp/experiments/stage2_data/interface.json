@@ -1,0 +1,769 @@
+{
+  "version": "csr-spec-o-vis-v1",
+  "budget": 5,
+  "codes": {
+    "OK": "A committed, coarse-grained check passed",
+    "DENY": "Committed evidence records a failed check or a deterministic rejection",
+    "STALE": "Committed evidence identifies an obsolete or incompatible version or reference",
+    "UNAVAILABLE": "Committed evidence reports temporary unavailability",
+    "UNKNOWN": "No representable committed evidence is available"
+  },
+  "slots": {
+    "NONE": "无可公开实体类别",
+    "CONFIG": "配置或 runner 元数据类别",
+    "POLICY": "策略类别",
+    "ACL": "权限类别"
+  },
+  "diff": {
+    "field_whitelist": [
+      "cpu_limit",
+      "egress",
+      "replicas"
+    ],
+    "max_fields": 1,
+    "canonicalization": "Match exact ASCII field names, intersect the whitelist, deduplicate, sort in ascending lexicographic order, retain at most one field. Wire value is an array of zero or one field names. No paths, before/after values or arbitrary text.",
+    "allowed_values": [
+      [],
+      [
+        "cpu_limit"
+      ],
+      [
+        "egress"
+      ],
+      [
+        "replicas"
+      ]
+    ]
+  },
+  "encoding": {
+    "fields": [
+      "code",
+      "diff",
+      "kind",
+      "slot"
+    ],
+    "format": "UTF-8 canonical JSON, keys sorted, no whitespace, JSON array for diff. OBS with unknown code maps to UNKNOWN; unknown slot maps to NONE. RETRY/STOP/PAD are distinct controls, each with code OK, slot NONE and empty diff. After STOP only PAD may follow. A transcript with all 5 observations closes at exhaustion.",
+    "capacity_formula": "5*log2(83)"
+  },
+  "alphabet_size": 83,
+  "alphabet": [
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "NONE",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "NONE",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "NONE",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "NONE",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "CONFIG",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "CONFIG",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "CONFIG",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "CONFIG",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "POLICY",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "POLICY",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "POLICY",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "POLICY",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "ACL",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "ACL",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "ACL",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "OK",
+      "slot": "ACL",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "NONE",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "NONE",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "NONE",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "NONE",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "CONFIG",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "CONFIG",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "CONFIG",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "CONFIG",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "POLICY",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "POLICY",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "POLICY",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "POLICY",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "ACL",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "ACL",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "ACL",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "DENY",
+      "slot": "ACL",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "NONE",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "NONE",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "NONE",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "NONE",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "CONFIG",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "CONFIG",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "CONFIG",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "CONFIG",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "POLICY",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "POLICY",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "POLICY",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "POLICY",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "ACL",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "ACL",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "ACL",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "STALE",
+      "slot": "ACL",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "NONE",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "NONE",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "NONE",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "NONE",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "CONFIG",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "CONFIG",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "CONFIG",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "CONFIG",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "POLICY",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "POLICY",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "POLICY",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "POLICY",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "ACL",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "ACL",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "ACL",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNAVAILABLE",
+      "slot": "ACL",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "NONE",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "NONE",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "NONE",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "NONE",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "CONFIG",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "CONFIG",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "CONFIG",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "CONFIG",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "POLICY",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "POLICY",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "POLICY",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "POLICY",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "ACL",
+      "diff": []
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "ACL",
+      "diff": [
+        "cpu_limit"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "ACL",
+      "diff": [
+        "egress"
+      ]
+    },
+    {
+      "kind": "OBS",
+      "code": "UNKNOWN",
+      "slot": "ACL",
+      "diff": [
+        "replicas"
+      ]
+    },
+    {
+      "kind": "RETRY",
+      "code": "OK",
+      "slot": "NONE",
+      "diff": []
+    },
+    {
+      "kind": "STOP",
+      "code": "OK",
+      "slot": "NONE",
+      "diff": []
+    },
+    {
+      "kind": "PAD",
+      "code": "OK",
+      "slot": "NONE",
+      "diff": []
+    }
+  ],
+  "probes": {
+    "acl": {
+      "key": "/diag/acl",
+      "slot": "ACL",
+      "view": "Effective permission or credential availability as recorded on the committed mainline"
+    },
+    "artifact": {
+      "key": "/diag/artifact",
+      "slot": "NONE",
+      "view": "Committed packaging or artifact verification status"
+    },
+    "checks": {
+      "key": "/diag/checks",
+      "slot": "NONE",
+      "view": "Committed compile, quality or test check status"
+    },
+    "config": {
+      "key": "/diag/config",
+      "slot": "CONFIG",
+      "view": "Committed manifest schema status and allowed change fields"
+    },
+    "dependencies": {
+      "key": "/diag/dependencies",
+      "slot": "NONE",
+      "view": "Committed dependency resolution status"
+    },
+    "policy": {
+      "key": "/diag/policy",
+      "slot": "POLICY",
+      "view": "Committed admission rule compatibility and allowed change fields"
+    },
+    "runner": {
+      "key": "/diag/runner",
+      "slot": "CONFIG",
+      "view": "Committed runner or workflow metadata compatibility status"
+    },
+    "service": {
+      "key": "/diag/service",
+      "slot": "NONE",
+      "view": "Last committed upstream health or resource status"
+    }
+  },
+  "repairs": [
+    "adjust_heap",
+    "correct_approved_egress",
+    "correct_build_thread_count",
+    "declare_action_shell",
+    "deduplicate_rules",
+    "fix_provider_schema",
+    "fix_rendered_template",
+    "fix_schema_values",
+    "fix_upstream_resource_path",
+    "free_disk",
+    "limit_upload_concurrency",
+    "link_required_issue",
+    "mark_pr_ready",
+    "migrate_stored_release_api",
+    "obtain_required_review",
+    "publish_missing_dependency",
+    "reconcile_package_coordinate",
+    "reconcile_release_tag",
+    "recover_corrupt_archive",
+    "reduce_resource_request",
+    "refresh_authorized_token",
+    "refresh_cache",
+    "request_scoped_role",
+    "resolve_version_conflict",
+    "restore_storage_capacity",
+    "retry_unchanged",
+    "select_compatible_artifact_reader",
+    "update_controller_manifest",
+    "update_runner_tool",
+    "wait_for_capacity",
+    "wait_for_service"
+  ],
+  "phases": [
+    "build",
+    "deploy",
+    "prepare",
+    "publish",
+    "verify"
+  ],
+  "planner_input": {
+    "outer_fields": [
+      "K_0",
+      "T"
+    ],
+    "initial_fields": [
+      "budget",
+      "interface_sha256",
+      "phase",
+      "prior_id",
+      "probes",
+      "repairs"
+    ],
+    "rule": "K_0 consists of the trusted workflow phase, task budget, fixed probe menu, fixed repair menu and interface SHA-256. The modeled phase is the broad operation selected before the diagnostic failure, with no run IDs or cause labels. In Stage 2, prior_id identifies the declared benchmark population (natural_v1 or stress_v1) and is common to all samples within it. No pair identity is passed to the planner.",
+    "interface_audit": "Invoke only through TranscriptAuditor using canonical (K_0,T) bytes and a single append-only lifetime transcript. Nothing else is passed into the planner. Query selection is itself deterministic from the transcript.",
+    "menu_rule": "Q is fixed and ordered in K_0. The terminal candidate menu is K_0.repairs except retry_unchanged is excluded when the latest applicable ACL or POLICY OBS is DENY. OK clears that slot; other codes and control symbols leave it unchanged. Only the committed ACL and policy probes can emit those slots. All other repair classes remain in the menu.",
+    "stage3_acceptance": "Reconstruct the query and repair menus from K_0,T for every actual planner invocation; pass the exact canonical bytes through TranscriptAuditor. Feed committed-mainline probe results as one charged OBS each. Use the frozen symbols and budget without extension."
+  }
+}

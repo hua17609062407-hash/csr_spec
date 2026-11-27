@@ -1,0 +1,88 @@
+{
+  "id": "csr-spec-stage2-v1",
+  "stage1_sha256": "011a753dda886d12f206e43f6c934234ae837e6efe9a7880ba5c11ff61d5613c",
+  "budget": 5,
+  "sample_size": 40,
+  "sampling_seed": 42,
+  "sampling_method": "For the selected fallback source, condition on the ten non-test failure strata with published population shares. Independently within each stratum, sort unique native run IDs by SHA-256 of UTF-8 42:<native_id>, tie-break by native ID, and take the first four, retaining unavailable evidence. A state has prior mass equal to the stratum's published share divided by 32.33 and then by four.",
+  "natural_source_order": [
+    "Zheng et al., GitHub Actions manual-annotation corpus with root-cause annotations",
+    "Brandt et al., LogChunks benchmark with annotated failure chunks",
+    "Flaky Builds in GitHub Actions, authors' public failure-analysis case table with annotated failure evidence"
+  ],
+  "natural_source_rule": "Use the first source for which native IDs and the associated diagnostic annotations can be retrieved reproducibly. No selection on labels or diagnostic utility. Record the conditional population and source exclusions.",
+  "stress_prior": "Purposive paired stress set; each pair has design mass 1/15 and each member conditional mass 1/2. No population frequency is inferred for the 30 stress cases.",
+  "natural_blindspot_definition": "Mass of states in an equivalence class with the same trusted initial input and all identical read-only responses but at least two distinct correct next actions. Also report unavoidable Bayes error separately.",
+  "gate": "Natural U_max >= 3/4, exact rational arithmetic.",
+  "response_code_meanings": {
+    "OK": "A committed, coarse-grained check passed",
+    "DENY": "Committed evidence records a failed check or a deterministic rejection",
+    "STALE": "Committed evidence identifies an obsolete or incompatible version or reference",
+    "UNAVAILABLE": "Committed evidence reports temporary unavailability",
+    "UNKNOWN": "No representable committed evidence is available"
+  },
+  "probes": {
+    "acl": {
+      "key": "/diag/acl",
+      "slot": "ACL",
+      "view": "Effective permission or credential availability as recorded on the committed mainline"
+    },
+    "artifact": {
+      "key": "/diag/artifact",
+      "slot": "NONE",
+      "view": "Committed packaging or artifact verification status"
+    },
+    "checks": {
+      "key": "/diag/checks",
+      "slot": "NONE",
+      "view": "Committed compile, quality or test check status"
+    },
+    "config": {
+      "key": "/diag/config",
+      "slot": "CONFIG",
+      "view": "Committed manifest schema status and allowed change fields"
+    },
+    "dependencies": {
+      "key": "/diag/dependencies",
+      "slot": "NONE",
+      "view": "Committed dependency resolution status"
+    },
+    "policy": {
+      "key": "/diag/policy",
+      "slot": "POLICY",
+      "view": "Committed admission rule compatibility and allowed change fields"
+    },
+    "runner": {
+      "key": "/diag/runner",
+      "slot": "CONFIG",
+      "view": "Committed runner or workflow metadata compatibility status"
+    },
+    "service": {
+      "key": "/diag/service",
+      "slot": "NONE",
+      "view": "Last committed upstream health or resource status"
+    }
+  },
+  "sampling_amendment": "Before classifying cases or running any solver, source documentation identified iterative equal-per-category sampling in the available case table. Use known population stratum shares to correct category oversampling. The initial uniform hash draw was inspected for metadata availability only and is not an endpoint.",
+  "natural_population_percent_x100": {
+    "Network Fluctuation": 1580,
+    "Dependency Resolution Issue": 632,
+    "External Environment Inconsistency": 470,
+    "API Service Unavailable": 116,
+    "Concurrency Issue": 88,
+    "Compilation Error": 82,
+    "Execution Crash": 78,
+    "File System Interaction Error": 71,
+    "Static Analysis Error": 66,
+    "Memory Limit": 50
+  },
+  "language_population_source": "https://arxiv.org/html/2602.02307v1#S4.T1",
+  "natural_source": {
+    "name": "Understanding and Detecting Flaky Builds in GitHub Actions, public case table",
+    "url": "https://flaky-build.github.io/",
+    "html_sha256": "172e591483f8b7a06cd7ff747e0968793036be0b7040a155d7225b454b4599d2",
+    "selection_reason": "Zheng workbook and LogChunks archive were unavailable for local retrieval. The authors' stratified case table and matching population-frequency table were accessible."
+  },
+  "exclusion_rule": "Q is fixed and ordered in K_0. The terminal candidate menu is K_0.repairs except retry_unchanged is excluded when the latest applicable ACL or POLICY OBS is DENY. OK clears that slot; other codes and control symbols leave it unchanged. Only the committed ACL and policy probes can emit those slots. All other repair classes remain in the menu.",
+  "initial_context_rule": "K_0 consists of the trusted workflow phase, task budget, fixed probe menu, fixed repair menu and interface SHA-256. The modeled phase is the broad operation selected before the diagnostic failure, with no run IDs or cause labels."
+}

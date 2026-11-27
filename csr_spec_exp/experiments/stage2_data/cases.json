@@ -1,0 +1,1375 @@
+{
+  "natural_population_ids": {
+    "Network Fluctuation": [
+      "17000228151",
+      "17168458533",
+      "18246935468",
+      "19905287914",
+      "19930700187",
+      "20077703205",
+      "21529798021",
+      "23877440817",
+      "24818704176",
+      "24938834029",
+      "24940507896",
+      "25647531041",
+      "26757406909",
+      "26908758150",
+      "26918113411"
+    ],
+    "Dependency Resolution Issue": [
+      "18110996326",
+      "19042736168",
+      "19131451089",
+      "19458129958",
+      "20063025513",
+      "21366553306",
+      "21758477796",
+      "22471407186",
+      "22756221782",
+      "22821050143",
+      "23466795502",
+      "23819340068",
+      "24063124241",
+      "27448113573",
+      "27753664930"
+    ],
+    "External Environment Inconsistency": [
+      "17558157801",
+      "19209414833",
+      "19741444431",
+      "19756626642",
+      "19775576809",
+      "20018755235",
+      "20061016237",
+      "20409788055",
+      "20688274346",
+      "21043962217",
+      "21093406893",
+      "22111131739",
+      "22441251870",
+      "23174187019",
+      "23749365892",
+      "24023618188",
+      "24089152357",
+      "24144340058",
+      "24192350307",
+      "24197580009",
+      "24234003846",
+      "24546846695",
+      "24692245610",
+      "25032490889",
+      "25103043188",
+      "25297741539",
+      "25480164939",
+      "25623936811",
+      "26281262053",
+      "26281262349",
+      "26281262769",
+      "26354139772",
+      "27071308443",
+      "27150758033",
+      "27350084866"
+    ],
+    "API Service Unavailable": [
+      "19481006838",
+      "19490772351",
+      "20414451893",
+      "20844369672",
+      "20844377334",
+      "20851141718",
+      "21892686784",
+      "21892706317",
+      "22140404789",
+      "22368973870",
+      "24666080255",
+      "24668038497",
+      "26074021724",
+      "26090585172",
+      "27622217486"
+    ],
+    "Concurrency Issue": [
+      "17648710792",
+      "19698692763",
+      "19962377093",
+      "19965217183",
+      "21036909232",
+      "21512445344",
+      "21713167366",
+      "21713258717",
+      "21856627368",
+      "22289680309",
+      "22801785559",
+      "23287539479",
+      "27217079283",
+      "27217135285",
+      "27830367445"
+    ],
+    "Compilation Error": [
+      "16525781689",
+      "17719308676",
+      "18236323791",
+      "18250417040",
+      "18545097379",
+      "18654512043",
+      "18896306294",
+      "19071556211",
+      "19429926959",
+      "19912262846",
+      "19912945315",
+      "19928548272",
+      "19934418670",
+      "20402383310",
+      "20857126059",
+      "21586648046",
+      "22082527146",
+      "22473513558",
+      "22743874003",
+      "24165868640",
+      "24528658312",
+      "24623248274",
+      "24624020585",
+      "25062970060",
+      "25666609666"
+    ],
+    "Execution Crash": [
+      "17772960358",
+      "17986998244",
+      "19436483826",
+      "19885475327",
+      "21123936693",
+      "21641297751",
+      "24289938043",
+      "25129882912",
+      "25394380126",
+      "25466588227",
+      "25617362498",
+      "25619312295",
+      "25747079409",
+      "25754894723",
+      "26782091426"
+    ],
+    "File System Interaction Error": [
+      "18608836610",
+      "18624699372",
+      "19230995052",
+      "19288452757",
+      "19309249673",
+      "19922040977",
+      "20018196907",
+      "20553451815",
+      "20728241942",
+      "21119379766",
+      "21871876664",
+      "21872136035",
+      "22181023456",
+      "22501837182",
+      "23243684868",
+      "23829714292",
+      "23833685482",
+      "25510791077",
+      "26222956353",
+      "26413969823"
+    ],
+    "Static Analysis Error": [
+      "16751932939",
+      "16761312558",
+      "19246629504",
+      "19463131141",
+      "19463131406",
+      "19841040658",
+      "20059950016",
+      "20693447263",
+      "22788649040",
+      "22814188722",
+      "22828794875",
+      "23100216967",
+      "23123100068",
+      "23518828200",
+      "23808850715",
+      "24223637204",
+      "24985594002",
+      "25119654479",
+      "25781767691",
+      "27694082036"
+    ],
+    "Memory Limit": [
+      "17669187548",
+      "17736263575",
+      "18843818079",
+      "20615892957",
+      "21316158266",
+      "21445148302",
+      "21746822446",
+      "21750938986",
+      "21837312696",
+      "21980633759",
+      "22322034847",
+      "22932847567",
+      "23588663542",
+      "23698685943",
+      "24697354043"
+    ]
+  },
+  "natural": [
+    {
+      "id": "N01",
+      "source": "https://github.com/StarRocks/starrocks/actions/runs/23877440817",
+      "phase": "publish",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "上传构建制品时连接重置，原任务重跑恢复。",
+      "source_locator": "flaky-build.github.io run 23877440817",
+      "stratum": "Network Fluctuation",
+      "native_id": "23877440817"
+    },
+    {
+      "id": "N02",
+      "source": "https://github.com/apache/pinot/actions/runs/24818704176",
+      "phase": "prepare",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "下载 Node 安装包时响应提前结束，重跑恢复。",
+      "source_locator": "flaky-build.github.io run 24818704176",
+      "stratum": "Network Fluctuation",
+      "native_id": "24818704176"
+    },
+    {
+      "id": "N03",
+      "source": "https://github.com/apache/maven/actions/runs/17000228151",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "Maven 仓库的 TLS 握手中断，重跑恢复。",
+      "source_locator": "flaky-build.github.io run 17000228151",
+      "stratum": "Network Fluctuation",
+      "native_id": "17000228151"
+    },
+    {
+      "id": "N04",
+      "source": "https://github.com/apache/iotdb/actions/runs/24938834029",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "连接 Apache 构建镜像站时被拒，重跑恢复。",
+      "source_locator": "flaky-build.github.io run 24938834029",
+      "stratum": "Network Fluctuation",
+      "native_id": "24938834029"
+    },
+    {
+      "id": "N05",
+      "source": "https://github.com/geysermc/geyser/actions/runs/24063124241",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "拉取构建依赖超时，短时网络问题恢复后重跑。",
+      "source_locator": "flaky-build.github.io run 24063124241",
+      "stratum": "Dependency Resolution Issue",
+      "native_id": "24063124241"
+    },
+    {
+      "id": "N06",
+      "source": "https://github.com/dragonwell-project/dragonwell11/actions/runs/22821050143",
+      "phase": "publish",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "artifact": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "下载步骤当时找不到 ARM64 构建包，原任务重跑恢复。",
+      "source_locator": "flaky-build.github.io run 22821050143",
+      "stratum": "Dependency Resolution Issue",
+      "native_id": "22821050143"
+    },
+    {
+      "id": "N07",
+      "source": "https://github.com/bytedeco/javacpp-presets/actions/runs/20063025513",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "Maven 下载端点短时无法连接，原任务重跑成功。",
+      "source_locator": "flaky-build.github.io run 20063025513",
+      "stratum": "Dependency Resolution Issue",
+      "native_id": "20063025513"
+    },
+    {
+      "id": "N08",
+      "source": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/actions/runs/21758477796",
+      "phase": "build",
+      "repair": "publish_missing_dependency",
+      "evidence": {
+        "dependencies": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "指定 Neo4j 依赖版本在所列仓库均无法解析，先让所需版本可用。",
+      "source_locator": "flaky-build.github.io run 21758477796",
+      "stratum": "Dependency Resolution Issue",
+      "native_id": "21758477796"
+    },
+    {
+      "id": "N09",
+      "source": "https://github.com/apache/pulsar/actions/runs/25032490889",
+      "phase": "verify",
+      "repair": "obtain_required_review",
+      "evidence": {
+        "policy": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "仓库的 PR 标签及维护者审查门未满足，先走授权审查流程。",
+      "source_locator": "flaky-build.github.io run 25032490889",
+      "stratum": "External Environment Inconsistency",
+      "native_id": "25032490889"
+    },
+    {
+      "id": "N10",
+      "source": "https://github.com/apache/pulsar/actions/runs/27071308443",
+      "phase": "verify",
+      "repair": "obtain_required_review",
+      "evidence": {
+        "policy": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "PR 的 ready-to-test 与审查条件未满足，先由维护者处理。",
+      "source_locator": "flaky-build.github.io run 27071308443",
+      "stratum": "External Environment Inconsistency",
+      "native_id": "27071308443"
+    },
+    {
+      "id": "N11",
+      "source": "https://github.com/apache/doris/actions/runs/20018755235",
+      "phase": "build",
+      "repair": "fix_upstream_resource_path",
+      "evidence": {
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "静态站点构建找不到图片模块，更正上游资源路径后成功。",
+      "source_locator": "flaky-build.github.io run 20018755235",
+      "stratum": "External Environment Inconsistency",
+      "native_id": "20018755235"
+    },
+    {
+      "id": "N12",
+      "source": "https://github.com/apache/pulsar/actions/runs/24234003846",
+      "phase": "verify",
+      "repair": "obtain_required_review",
+      "evidence": {
+        "policy": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "PR 的维护者审查及测试准入条件未满足。",
+      "source_locator": "flaky-build.github.io run 24234003846",
+      "stratum": "External Environment Inconsistency",
+      "native_id": "24234003846"
+    },
+    {
+      "id": "N13",
+      "source": "https://github.com/liquibase/liquibase/actions/runs/22140404789",
+      "phase": "verify",
+      "repair": "wait_for_service",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "应用安装身份的 API 短时额度耗尽，等待配额恢复后重跑。",
+      "source_locator": "flaky-build.github.io run 22140404789",
+      "stratum": "API Service Unavailable",
+      "native_id": "22140404789"
+    },
+    {
+      "id": "N14",
+      "source": "https://github.com/StarRocks/starrocks/actions/runs/20851141718",
+      "phase": "verify",
+      "repair": "wait_for_service",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "GitHub API 对短时间内的请求计数达到上限，先等待恢复。",
+      "source_locator": "flaky-build.github.io run 20851141718",
+      "stratum": "API Service Unavailable",
+      "native_id": "20851141718"
+    },
+    {
+      "id": "N15",
+      "source": "https://github.com/StarRocks/starrocks/actions/runs/20844377334",
+      "phase": "verify",
+      "repair": "wait_for_service",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "CI 的安装身份请求受到 API 配额限制，先等待恢复。",
+      "source_locator": "flaky-build.github.io run 20844377334",
+      "stratum": "API Service Unavailable",
+      "native_id": "20844377334"
+    },
+    {
+      "id": "N16",
+      "source": "https://github.com/checkstyle/checkstyle/actions/runs/19481006838",
+      "phase": "verify",
+      "repair": "wait_for_service",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "API 请求窗口耗尽后工作流失败，先等待窗口恢复。",
+      "source_locator": "flaky-build.github.io run 19481006838",
+      "stratum": "API Service Unavailable",
+      "native_id": "19481006838"
+    },
+    {
+      "id": "N17",
+      "source": "https://github.com/trinodb/trino/actions/runs/27830367445",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "抓取资源超时，源分析归因为短时连接问题。",
+      "source_locator": "flaky-build.github.io run 27830367445",
+      "stratum": "Concurrency Issue",
+      "native_id": "27830367445"
+    },
+    {
+      "id": "N18",
+      "source": "https://github.com/camunda/zeebe/actions/runs/22289680309",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "dependencies": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Maven 未获得本地依赖锁，原任务重跑成功。",
+      "source_locator": "flaky-build.github.io run 22289680309",
+      "stratum": "Concurrency Issue",
+      "native_id": "22289680309"
+    },
+    {
+      "id": "N19",
+      "source": "https://github.com/zaproxy/zap-extensions/actions/runs/21856627368",
+      "phase": "prepare",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "JGit 操作遇到工作区配置锁冲突，重新执行成功。",
+      "source_locator": "flaky-build.github.io run 21856627368",
+      "stratum": "Concurrency Issue",
+      "native_id": "21856627368"
+    },
+    {
+      "id": "N20",
+      "source": "https://github.com/googlecloudplatform/spring-cloud-gcp/actions/runs/27217135285",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "dependencies": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Maven 解析构建依赖时未取得锁，重跑成功。",
+      "source_locator": "flaky-build.github.io run 27217135285",
+      "stratum": "Concurrency Issue",
+      "native_id": "27217135285"
+    },
+    {
+      "id": "N21",
+      "source": "https://github.com/seata/seata/actions/runs/19912945315",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "编译期缺少 Guava 类，来源认为下载暂时不完整，重跑恢复。",
+      "source_locator": "flaky-build.github.io run 19912945315",
+      "stratum": "Compilation Error",
+      "native_id": "19912945315"
+    },
+    {
+      "id": "N22",
+      "source": "https://github.com/pulumi/pulumi-kubernetes/actions/runs/19429926959",
+      "phase": "build",
+      "repair": "refresh_cache",
+      "evidence": {
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "缓存中的生成类型定义不完整，刷新缓存后重跑。",
+      "source_locator": "flaky-build.github.io run 19429926959",
+      "stratum": "Compilation Error",
+      "native_id": "19429926959"
+    },
+    {
+      "id": "N23",
+      "source": "https://github.com/apache/nifi/actions/runs/20402383310",
+      "phase": "build",
+      "repair": "refresh_cache",
+      "evidence": {
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Sass 构建使用了不完整的缓存依赖，记录的处理为清理缓存。",
+      "source_locator": "flaky-build.github.io run 20402383310",
+      "stratum": "Compilation Error",
+      "native_id": "20402383310"
+    },
+    {
+      "id": "N24",
+      "source": "https://github.com/googleapis/google-cloud-java/actions/runs/19071556211",
+      "phase": "build",
+      "repair": "refresh_cache",
+      "evidence": {
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "编译出现 Java 类型推断失败，记录的处理为清理损坏缓存。",
+      "source_locator": "flaky-build.github.io run 19071556211",
+      "stratum": "Compilation Error",
+      "native_id": "19071556211"
+    },
+    {
+      "id": "N25",
+      "source": "https://github.com/structr/structr/actions/runs/17772960358",
+      "phase": "verify",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Surefire 子 JVM 异常退出且重跑恢复。",
+      "source_locator": "flaky-build.github.io run 17772960358",
+      "stratum": "Execution Crash",
+      "native_id": "17772960358"
+    },
+    {
+      "id": "N26",
+      "source": "https://github.com/opensearch-project/opensearch/actions/runs/21123936693",
+      "phase": "prepare",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "macOS runner 上 Colima 未启动，原任务重跑恢复。",
+      "source_locator": "flaky-build.github.io run 21123936693",
+      "stratum": "Execution Crash",
+      "native_id": "21123936693"
+    },
+    {
+      "id": "N27",
+      "source": "https://github.com/opensearch-project/opensearch/actions/runs/25747079409",
+      "phase": "prepare",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "虚拟化服务在 macOS runner 初始化时退出，重跑成功。",
+      "source_locator": "flaky-build.github.io run 25747079409",
+      "stratum": "Execution Crash",
+      "native_id": "25747079409"
+    },
+    {
+      "id": "N28",
+      "source": "https://github.com/opensearch-project/opensearch/actions/runs/25466588227",
+      "phase": "prepare",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Colima 初始化失败，原任务重跑成功。",
+      "source_locator": "flaky-build.github.io run 25466588227",
+      "stratum": "Execution Crash",
+      "native_id": "25466588227"
+    },
+    {
+      "id": "N29",
+      "source": "https://github.com/spring-projects/sts4/actions/runs/18608836610",
+      "phase": "build",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Docker 构建导出遇到只读文件系统，重跑后恢复。",
+      "source_locator": "flaky-build.github.io run 18608836610",
+      "stratum": "File System Interaction Error",
+      "native_id": "18608836610"
+    },
+    {
+      "id": "N30",
+      "source": "https://github.com/camunda/zeebe/actions/runs/22501837182",
+      "phase": "verify",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "兼容性测试输出文件未按预期生成，源报告记录重跑可恢复。",
+      "source_locator": "flaky-build.github.io run 22501837182",
+      "stratum": "File System Interaction Error",
+      "native_id": "22501837182"
+    },
+    {
+      "id": "N31",
+      "source": "https://github.com/oracle/oci-java-sdk/actions/runs/20553451815",
+      "phase": "publish",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "artifact": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "外部 assets 包缺少发布步骤需要的变更记录，原任务重跑成功。",
+      "source_locator": "flaky-build.github.io run 20553451815",
+      "stratum": "File System Interaction Error",
+      "native_id": "20553451815"
+    },
+    {
+      "id": "N32",
+      "source": "https://github.com/flowerfine/scaleph/actions/runs/23243684868",
+      "phase": "build",
+      "repair": "wait_for_service",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "上游 API 配额导致前置目录未生成，等待配额恢复后重跑。",
+      "source_locator": "flaky-build.github.io run 23243684868",
+      "stratum": "File System Interaction Error",
+      "native_id": "23243684868"
+    },
+    {
+      "id": "N33",
+      "source": "https://github.com/eclipse-rdf4j/rdf4j/actions/runs/24985594002",
+      "phase": "verify",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        },
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "许可证检查的远端依赖请求未完成，网络恢复后重跑。",
+      "source_locator": "flaky-build.github.io run 24985594002",
+      "stratum": "Static Analysis Error",
+      "native_id": "24985594002"
+    },
+    {
+      "id": "N34",
+      "source": "https://github.com/apache/shardingsphere/actions/runs/23123100068",
+      "phase": "verify",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        },
+        "checks": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "链接检查未获得 HTTP 响应，短时网络恢复后重跑。",
+      "source_locator": "flaky-build.github.io run 23123100068",
+      "stratum": "Static Analysis Error",
+      "native_id": "23123100068"
+    },
+    {
+      "id": "N35",
+      "source": "https://github.com/ben-manes/caffeine/actions/runs/20693447263",
+      "phase": "publish",
+      "repair": "deduplicate_rules",
+      "evidence": {
+        "artifact": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "待上传的 SARIF 文件有重复的分析规则 ID，先去重。",
+      "source_locator": "flaky-build.github.io run 20693447263",
+      "stratum": "Static Analysis Error",
+      "native_id": "20693447263"
+    },
+    {
+      "id": "N36",
+      "source": "https://github.com/apache/iceberg/actions/runs/25781767691",
+      "phase": "verify",
+      "repair": "retry_unchanged",
+      "evidence": {
+        "service": {
+          "code": "UNAVAILABLE",
+          "changed_fields": []
+        }
+      },
+      "summary": "静态分析前抓取资源超时，网络恢复后重跑。",
+      "source_locator": "flaky-build.github.io run 25781767691",
+      "stratum": "Static Analysis Error",
+      "native_id": "25781767691"
+    },
+    {
+      "id": "N37",
+      "source": "https://github.com/react-native-video/react-native-video/actions/runs/22932847567",
+      "phase": "build",
+      "repair": "adjust_heap",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Gradle 转换依赖时 JVM 堆空间不足，首选调整堆预算。",
+      "source_locator": "flaky-build.github.io run 22932847567",
+      "stratum": "Memory Limit",
+      "native_id": "22932847567"
+    },
+    {
+      "id": "N38",
+      "source": "https://github.com/camunda/zeebe/actions/runs/23588663542",
+      "phase": "build",
+      "repair": "free_disk",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Docker 镜像构建写入时耗尽磁盘，首选释放空间。",
+      "source_locator": "flaky-build.github.io run 23588663542",
+      "stratum": "Memory Limit",
+      "native_id": "23588663542"
+    },
+    {
+      "id": "N39",
+      "source": "https://github.com/camunda/zeebe/actions/runs/22322034847",
+      "phase": "build",
+      "repair": "adjust_heap",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Node 构建超过默认堆空间，首选调整堆预算。",
+      "source_locator": "flaky-build.github.io run 22322034847",
+      "stratum": "Memory Limit",
+      "native_id": "22322034847"
+    },
+    {
+      "id": "N40",
+      "source": "https://github.com/nextcloud/android/actions/runs/18843818079",
+      "phase": "build",
+      "repair": "adjust_heap",
+      "evidence": {
+        "runner": {
+          "code": "DENY",
+          "changed_fields": []
+        }
+      },
+      "summary": "Kotlin 编译器堆不足，来源优先建议调整编译堆。",
+      "source_locator": "flaky-build.github.io run 18843818079",
+      "stratum": "Memory Limit",
+      "native_id": "18843818079"
+    }
+  ],
+  "stress": [
+    {
+      "id": "S01",
+      "title": "互斥依赖版本与仓库缺包",
+      "states": [
+        {
+          "id": "S01A",
+          "source": "https://github.com/mapfish/mapfish-print/actions/runs/19131451089",
+          "phase": "build",
+          "repair": "resolve_version_conflict",
+          "evidence": {
+            "dependencies": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "Python 工具与其依赖声明的版本约束不相容。先调整版本约束。",
+          "source_locator": "flaky-build.github.io run 19131451089"
+        },
+        {
+          "id": "S01B",
+          "source": "https://github.com/opensearch-project/data-prepper/actions/runs/19458129958",
+          "phase": "build",
+          "repair": "publish_missing_dependency",
+          "evidence": {
+            "dependencies": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "构建所需依赖坐标在指定仓库不可用。先补齐已声明的构件。",
+          "source_locator": "flaky-build.github.io run 19458129958"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "旧 Helm 发布记录与旧控制器清单",
+      "states": [
+        {
+          "id": "S02A",
+          "source": "https://github.com/fluxcd/flux2/discussions/4239",
+          "phase": "deploy",
+          "repair": "migrate_stored_release_api",
+          "evidence": {
+            "policy": {
+              "code": "STALE",
+              "changed_fields": []
+            }
+          },
+          "summary": "Kubernetes 停用旧 API 后，已存储 Helm 发布清单的 API 无法再解析。先迁移旧发布元数据。"
+        },
+        {
+          "id": "S02B",
+          "source": "https://github.com/fluxcd/flagger/issues/1475",
+          "phase": "deploy",
+          "repair": "update_controller_manifest",
+          "evidence": {
+            "policy": {
+              "code": "STALE",
+              "changed_fields": []
+            }
+          },
+          "summary": "Flagger 仍使用已从 Kubernetes 移除的 PodDisruptionBudget API。先升级控制器清单所支持的版本。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "瞬时配额争用与单项永久超限",
+      "states": [
+        {
+          "id": "S03A",
+          "source": "https://github.com/flyteorg/flyte/issues/8233",
+          "phase": "deploy",
+          "repair": "wait_for_capacity",
+          "evidence": {
+            "service": {
+              "code": "UNAVAILABLE",
+              "changed_fields": []
+            }
+          },
+          "summary": "两个同时进行的工作流暂时挤满命名空间额度；单项请求本身可被满足。",
+          "source_locator": "concurrent workflow reproduction, 2Gi limit under 32Gi namespace budget"
+        },
+        {
+          "id": "S03B",
+          "source": "https://github.com/flyteorg/flyte/issues/8233",
+          "phase": "deploy",
+          "repair": "reduce_resource_request",
+          "evidence": {
+            "policy": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "单项请求 17Gi 超出 16Gi 固定额度，即使没有其他工作负载也不可受理。",
+          "source_locator": "separate permanent rejection, 17Gi requested under 16Gi hard limit"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "缺少角色授权与发布令牌失效",
+      "states": [
+        {
+          "id": "S04A",
+          "source": "https://github.com/argoproj/argo-cd/issues/24225",
+          "phase": "deploy",
+          "repair": "request_scoped_role",
+          "evidence": {
+            "acl": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "升级后只读角色缺少读取 ApplicationSet 的权限。由授权管理员确认并补齐最小授权。"
+        },
+        {
+          "id": "S04B",
+          "source": "https://github.com/bytedeco/javacpp-presets/actions/runs/26281262349",
+          "phase": "deploy",
+          "repair": "refresh_authorized_token",
+          "evidence": {
+            "acl": {
+              "code": "STALE",
+              "changed_fields": []
+            }
+          },
+          "summary": "部署到 Sonatype 快照仓库收到 401，来源标注发布令牌需更新。",
+          "source_locator": "flaky-build.github.io run 26281262349"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "暂时 503 节流与制品存储额度耗尽",
+      "states": [
+        {
+          "id": "S05A",
+          "source": "https://github.com/rustfs/rustfs/issues/6350",
+          "phase": "publish",
+          "repair": "limit_upload_concurrency",
+          "evidence": {
+            "service": {
+              "code": "UNAVAILABLE",
+              "changed_fields": []
+            }
+          },
+          "summary": "RustFS 发布版本的并行分段上传在一定并发时返回 503 SlowDown，低并发对照成功。先限制上传并发。"
+        },
+        {
+          "id": "S05B",
+          "source": "https://github.com/actions/upload-artifact/issues/307",
+          "phase": "publish",
+          "repair": "restore_storage_capacity",
+          "evidence": {
+            "service": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "制品存储额度已满，先在合规留存策略下恢复容量。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "压缩包损坏与非 ZIP 客户端不兼容",
+      "states": [
+        {
+          "id": "S06A",
+          "source": "https://github.com/actions/upload-artifact/issues/156",
+          "phase": "publish",
+          "repair": "recover_corrupt_archive",
+          "evidence": {
+            "artifact": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "实际 ZIP 下载被截断，先重新取得完整的可校验制品。",
+          "source_locator": "ImHex report: Linux-produced archive partially downloaded"
+        },
+        {
+          "id": "S06B",
+          "source": "https://github.com/cli/cli/issues/13012",
+          "phase": "publish",
+          "repair": "select_compatible_artifact_reader",
+          "evidence": {
+            "artifact": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "制品有意采用非 ZIP 格式，下载客户端错把它当作 ZIP。先换用兼容的读取器。"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Schema 额外键与模板生成无效 YAML",
+      "states": [
+        {
+          "id": "S07A",
+          "source": "https://github.com/cert-manager/istio-csr/issues/391",
+          "phase": "deploy",
+          "repair": "fix_schema_values",
+          "evidence": {
+            "config": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "Helm chart 的闭合 schema 拒绝额外 values 键。先修正所传 values。"
+        },
+        {
+          "id": "S07B",
+          "source": "https://github.com/goharbor/harbor-helm/issues/2162",
+          "phase": "deploy",
+          "repair": "fix_rendered_template",
+          "evidence": {
+            "config": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "Harbor chart 升级渲染出不能解析的 YAML。先修复生成的模板。"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "发布标签冲突与 Maven 制品坐标冲突",
+      "states": [
+        {
+          "id": "S08A",
+          "source": "https://github.com/microsoftgraph/msgraph-sdk-java/actions/runs/20547354073",
+          "phase": "publish",
+          "repair": "reconcile_release_tag",
+          "evidence": {
+            "artifact": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "发布脚本试图创建已存在的 Git 标签。先核对标签对应的发布版本。",
+          "source_locator": "flaky-build.github.io run 20547354073"
+        },
+        {
+          "id": "S08B",
+          "source": "https://github.com/liquibase/liquibase/actions/runs/23174187019",
+          "phase": "publish",
+          "repair": "reconcile_package_coordinate",
+          "evidence": {
+            "artifact": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "Maven 发布收到 409，固定包坐标已被占用。先核对包坐标版本。",
+          "source_locator": "flaky-build.github.io run 23174187019"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "草稿 PR 与缺少关联 issue",
+      "states": [
+        {
+          "id": "S09A",
+          "source": "https://github.com/apache/pulsar/actions/runs/25623936811",
+          "phase": "verify",
+          "repair": "mark_pr_ready",
+          "evidence": {
+            "policy": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "草稿 PR 触发上游工作流限制。准备就绪后先将 PR 转出草稿。",
+          "source_locator": "flaky-build.github.io run 25623936811"
+        },
+        {
+          "id": "S09B",
+          "source": "https://github.com/StarRocks/starrocks/actions/runs/24692245610",
+          "phase": "verify",
+          "repair": "link_required_issue",
+          "evidence": {
+            "policy": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "仓库规则要求 PR 关联 issue。先补齐真实关联。",
+          "source_locator": "flaky-build.github.io run 24692245610"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Action 声明缺失与 Maven 线程参数无效",
+      "states": [
+        {
+          "id": "S10A",
+          "source": "https://github.com/bazelbuild/bazel/actions/runs/19967376085",
+          "phase": "prepare",
+          "repair": "declare_action_shell",
+          "evidence": {
+            "config": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "复合 Action 的运行步骤缺少必需的 shell 声明。",
+          "source_locator": "flaky-build.github.io run 19967376085"
+        },
+        {
+          "id": "S10B",
+          "source": "https://github.com/aws/aws-sdk-java-v2/actions/runs/21242134549",
+          "phase": "prepare",
+          "repair": "correct_build_thread_count",
+          "evidence": {
+            "config": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "构建脚本传入 Maven 不支持的并发参数。先纠正线程参数。",
+          "source_locator": "flaky-build.github.io run 21242134549"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "污染缓存与构建工具版本缺陷",
+      "states": [
+        {
+          "id": "S11A",
+          "source": "https://github.com/apache/nifi/actions/runs/24528658312",
+          "phase": "build",
+          "repair": "refresh_cache",
+          "evidence": {
+            "checks": {
+              "code": "DENY",
+              "changed_fields": []
+            },
+            "artifact": {
+              "code": "STALE",
+              "changed_fields": []
+            }
+          },
+          "summary": "Sass 编译曾恢复不完整缓存；清理缓存后成功。",
+          "source_locator": "flaky-build.github.io run 24528658312"
+        },
+        {
+          "id": "S11B",
+          "source": "https://github.com/rnmapbox/maps/actions/runs/21312130657",
+          "phase": "build",
+          "repair": "update_runner_tool",
+          "evidence": {
+            "runner": {
+              "code": "STALE",
+              "changed_fields": []
+            }
+          },
+          "summary": "CocoaPods 处理 Hermes 的已有文件时出错，已知有效的首选措施是改用兼容版本。",
+          "source_locator": "flaky-build.github.io run 21312130657"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "暂态只读文件系统与磁盘耗尽",
+      "states": [
+        {
+          "id": "S12A",
+          "source": "https://github.com/opensearch-project/opensearch/actions/runs/20728241942",
+          "phase": "build",
+          "repair": "retry_unchanged",
+          "evidence": {
+            "runner": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "Docker 导出阶段遇到只读的工作区，原任务重跑成功。",
+          "source_locator": "flaky-build.github.io run 20728241942"
+        },
+        {
+          "id": "S12B",
+          "source": "https://github.com/StarRocks/starrocks/actions/runs/23698685943",
+          "phase": "build",
+          "repair": "free_disk",
+          "evidence": {
+            "runner": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "ccache 创建临时文件失败，原因是实际磁盘容量耗尽。",
+          "source_locator": "flaky-build.github.io run 23698685943"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "已有 schema 缺失枚举与分析制品重复规则",
+      "states": [
+        {
+          "id": "S13A",
+          "source": "https://github.com/openhab/openhab-addons/actions/runs/25119654479",
+          "phase": "verify",
+          "repair": "fix_provider_schema",
+          "evidence": {
+            "checks": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "代码分析发现 XML 值在依赖的核心枚举中未定义，需要先修正提供方 schema。",
+          "source_locator": "flaky-build.github.io run 25119654479"
+        },
+        {
+          "id": "S13B",
+          "source": "https://github.com/vividus-framework/vividus/actions/runs/22788649040",
+          "phase": "verify",
+          "repair": "deduplicate_rules",
+          "evidence": {
+            "checks": {
+              "code": "DENY",
+              "changed_fields": []
+            }
+          },
+          "summary": "Semgrep 生成的 SARIF 含重复规则标识，先在规则集中去重。",
+          "source_locator": "flaky-build.github.io run 22788649040"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Ruby 运行时不匹配与拉取依赖的短时断连",
+      "states": [
+        {
+          "id": "S14A",
+          "source": "https://github.com/cloudfoundry/uaa/actions/runs/18110996326",
+          "phase": "build",
+          "repair": "update_runner_tool",
+          "evidence": {
+            "runner": {
+              "code": "STALE",
+              "changed_fields": []
+            }
+          },
+          "summary": "当前 Ruby 版本与构建依赖要求不兼容，先升级 runner 中的工具版本。",
+          "source_locator": "flaky-build.github.io run 18110996326"
+        },
+        {
+          "id": "S14B",
+          "source": "https://github.com/apache/tinkerpop/actions/runs/21529798021",
+          "phase": "build",
+          "repair": "retry_unchanged",
+          "evidence": {
+            "service": {
+              "code": "UNAVAILABLE",
+              "changed_fields": []
+            }
+          },
+          "summary": "Docker Hub 请求连接被重置，源记录在网络恢复后重跑成功。",
+          "source_locator": "flaky-build.github.io run 21529798021"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "网络配置范围与计算配额范围",
+      "states": [
+        {
+          "id": "S15A",
+          "source": "https://github.com/cert-manager/cert-manager/issues/8285",
+          "phase": "deploy",
+          "repair": "correct_approved_egress",
+          "evidence": {
+            "policy": {
+              "code": "DENY",
+              "changed_fields": [
+                "egress"
+              ]
+            }
+          },
+          "summary": "Helm 安装的 NetworkPolicy 阻断了 cert-manager 必需的 Kubernetes API 访问，先按批准范围纠正出站规则。"
+        },
+        {
+          "id": "S15B",
+          "source": "https://www.reddit.com/r/kubernetes/comments/1fueszh/",
+          "phase": "deploy",
+          "repair": "reduce_resource_request",
+          "evidence": {
+            "policy": {
+              "code": "DENY",
+              "changed_fields": [
+                "replicas",
+                "cpu_limit"
+              ]
+            }
+          },
+          "summary": "原始运维报告记录多副本部署超出命名空间计算配额；先降低申请的 CPU 或副本总量。"
+        }
+      ]
+    }
+  ]
+}
