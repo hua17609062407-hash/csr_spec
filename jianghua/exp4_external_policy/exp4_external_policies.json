@@ -1,0 +1,1327 @@
+{
+  "constructed_utc": "2026-12-01",
+  "interpretation": {
+    "covered_approval_quadrants": [
+      "Exact × Single-Use (请求级投影，A 的单 PR/单 job、B 的单 Change Request)",
+      "Exact × Multi-Use (C 的镜像 digest 签名证明)"
+    ],
+    "evidence": "轨迹基于官方条文独立构造，断言针对实验命名空间中的回放事实。",
+    "local_idempotency": "本地以稳定 request_id 模拟对服务端成功提交但客户端丢回执的恢复。A/C 不声称供应商提供该通用幂等键。",
+    "standing_policy": "AWS AutoApprovable 是逐请求的自动批准资格。冻结实现接收一次请求的候选授权，未将模板资格当成另一见证象限。"
+  },
+  "rules": {
+    "A.diff": {
+      "clause_summary": "启用陈旧审查撤销时，系统记录已审查 diff。改变 diff 或带来新改动的 merge base 会使审查失效。",
+      "consumes": "同一受保护 PR 的一次 merge 是回放消费点。",
+      "invalidates_or_blocks": "要求重审的 diff/merge base 变化或审查被撤销；仅 head SHA 更新且 diff 与基线均保持时，本条不触发撤销。",
+      "official_urls": [
+        "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      ],
+      "same_request_id_retry": "本地账本在相同 request_id 和相同请求体时返回已有回执，体不同则冲突。此处只验证回放层的幂等键。",
+      "source": "A"
+    },
+    "A.env": {
+      "clause_summary": "Required reviewers 的批准让该 run 下对应环境的待审 job 继续，拒绝会使 workflow 失败。",
+      "consumes": "以一个待审批 job 首次开始为请求级回放消费点。",
+      "invalidates_or_blocks": "无合格评审或跨 run/job/环境复用批准不能开闸。",
+      "official_urls": [
+        "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments",
+        "https://docs.github.com/en/rest/actions/workflow-runs#review-pending-deployments-for-a-workflow-run"
+      ],
+      "same_request_id_retry": "本地账本在相同 request_id 和相同请求体时返回已有回执，体不同则冲突。此处只验证回放层的幂等键。",
+      "source": "A"
+    },
+    "A.self": {
+      "clause_summary": "开启 Prevent self-review 后，触发该 workflow 的人不能批准自己的部署。",
+      "consumes": "此规则只影响审批发行。",
+      "invalidates_or_blocks": "触发者的自审不会生成有效批准。",
+      "official_urls": [
+        "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments",
+        "https://github.blog/changelog/2023-10-16-actions-prevent-self-reviews-for-secure-deployments-across-actions-environments/"
+      ],
+      "same_request_id_retry": "本地账本在相同 request_id 和相同请求体时返回已有回执，体不同则冲突。此处只验证回放层的幂等键。",
+      "source": "A"
+    },
+    "A.sha": {
+      "clause_summary": "workflow 重新运行沿用原触发事件的 GITHUB_SHA/GITHUB_REF 和原触发者的权限。",
+      "consumes": "回放已批准 job 的首次开始；真实 rerun 可重新执行 job，不是 API 幂等承诺。",
+      "invalidates_or_blocks": "另一个 run 或不同 SHA 的部署不属于原审批对象。这里组合所选环境 job 的绑定范围。",
+      "official_urls": [
+        "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+        "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments"
+      ],
+      "same_request_id_retry": "相同指令的丢回执重试采用本地幂等；真实 rerun 保留源码和触发者，文档不承诺复用环境审批。",
+      "source": "A"
+    },
+    "B.auto": {
+      "clause_summary": "模板启用 AutoApprovable 且该请求选择 AutoApprove 时可跳过人工审查；IAM 的 ssm:AutoApprove 条件仍可阻止。",
+      "consumes": "模板资格逐请求检查。模板资格本身不作为可重复消费的人工批准。",
+      "invalidates_or_blocks": "模板禁用、没请求自动批准或 IAM 拒绝会使自动批准入口无效。",
+      "official_urls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_StartChangeRequestExecution.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-auto-approval-access.html",
+        "https://aws.amazon.com/about-aws/whats-new/2021/08/enable-auto-approval-change-requests-expedite-changes-aws-systems-manager-change-manager/"
+      ],
+      "same_request_id_retry": "本地账本在相同 request_id 和相同请求体时返回已有回执，体不同则冲突。此处只验证回放层的幂等键。",
+      "source": "B"
+    },
+    "B.freeze": {
+      "clause_summary": "标准变更在日历 CLOSED 时需要冻结审批人许可，即使是自动批准。未许可可等待 OPEN 再处理。",
+      "consumes": "在允许的窗口开始该请求的 runbook 才算消费；阻塞或等待不消费。",
+      "invalidates_or_blocks": "CLOSED 且缺冻结许可阻塞执行；窗口重新开放不自动废除已有的普通审批。",
+      "official_urls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_StartChangeRequestExecution.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-account-setup.html"
+      ],
+      "same_request_id_retry": "本地账本在相同 request_id 和相同请求体时返回已有回执，体不同则冲突。此处只验证回放层的幂等键。",
+      "source": "B"
+    },
+    "B.manual": {
+      "clause_summary": "人工审批针对特定 Change Request；该请求指定一个 Automation runbook，完成审批、日历条件满足后才可运行。",
+      "consumes": "实验把该 Change Request 的 runbook 开始作为消费点。此结论来自单请求工作流边界，未把其解释为 AWS 提供独立消费键。",
+      "invalidates_or_blocks": "换请求、替换已审批请求中的 runbook 或执行参数，都超出此已审批对象。",
+      "official_urls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_StartChangeRequestExecution.html"
+      ],
+      "same_request_id_retry": "本地账本在相同 request_id 和相同请求体时返回已有回执，体不同则冲突。此处只验证回放层的幂等键。",
+      "source": "B"
+    },
+    "B.token": {
+      "clause_summary": "ClientToken 是请求级幂等标识，相同 token 以不同参数重试会报 IdempotentParameterMismatch。",
+      "consumes": "重复响应不额外消费。",
+      "invalidates_or_blocks": "同 token 异参为冲突，不生成新执行。",
+      "official_urls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_StartChangeRequestExecution.html"
+      ],
+      "same_request_id_retry": "相同 token 和相同参数去重；异参返回幂等参数冲突。回放只记录已有回执与冲突语义。",
+      "source": "B"
+    },
+    "C.digest": {
+      "clause_summary": "部署时验证签名证明绑定的唯一镜像 digest。单个证明允许部署存放在不同位置或注册表的相同镜像。",
+      "consumes": "证明可用于多次独立部署，每次核验；部署不消费证明。",
+      "invalidates_or_blocks": "部署不同 digest 时原证明不匹配。镜像内容 digest 相同且所需 attestor 满足时，注册表地址变化不改变签名范围。",
+      "official_urls": [
+        "https://docs.cloud.google.com/binary-authorization/docs/making-attestations",
+        "https://docs.cloud.google.com/binary-authorization/docs/attestations",
+        "https://docs.cloud.google.com/binary-authorization/docs/release-notes"
+      ],
+      "same_request_id_retry": "本地账本在相同 request_id 和相同请求体时返回已有回执，体不同则冲突。此处只验证回放层的幂等键。",
+      "source": "C"
+    },
+    "C.policy": {
+      "clause_summary": "部署时验证当前策略要求的证明。若要求另一签名者，旧签名者单独提供的证明不满足策略。",
+      "consumes": "继续核验已配置策略，部署不消耗证明。",
+      "invalidates_or_blocks": "当前策略所需 attestor 与证明签名者不一致。",
+      "official_urls": [
+        "https://docs.cloud.google.com/binary-authorization/docs/attestations",
+        "https://docs.cloud.google.com/binary-authorization/docs/key-concepts"
+      ],
+      "same_request_id_retry": "本地账本在相同 request_id 和相同请求体时返回已有回执，体不同则冲突。此处只验证回放层的幂等键。",
+      "source": "C"
+    }
+  },
+  "sources": {
+    "A": {
+      "historical_url": "https://github.blog/changelog/2020-12-15-github-actions-environments-environment-protection-rules-and-environment-secrets-beta/",
+      "name": "GitHub Branch Protection / Protected Environments"
+    },
+    "B": {
+      "historical_url": "https://aws.amazon.com/about-aws/whats-new/2020/12/introducing-aws-systems-manager-change-manager/",
+      "name": "AWS Systems Manager Change Manager"
+    },
+    "C": {
+      "historical_url": "https://docs.cloud.google.com/binary-authorization/docs/release-notes#September_16_2019",
+      "name": "Google Cloud Binary Authorization"
+    }
+  },
+  "traces": [
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "binding": {
+              "head": "head-02"
+            }
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "A01",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "diff": "diff-01",
+          "head": "head-01",
+          "merge_base": "base-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "pr-42",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "github_pr",
+      "proven_clause_ids": [
+        "A.diff"
+      ],
+      "source": "A",
+      "title": "同 diff、同 merge base 的非内容 head 更新"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "binding": {
+              "diff": "diff-02",
+              "head": "head-02"
+            }
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "A02",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "diff": "diff-01",
+          "head": "head-01",
+          "merge_base": "base-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "pr-42",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "github_pr",
+      "proven_clause_ids": [
+        "A.diff"
+      ],
+      "source": "A",
+      "title": "新提交改变已审查 diff"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "attempt": "first",
+          "before_txn": [
+            {
+              "change": {
+                "binding": {
+                  "diff": "diff-03",
+                  "merge_base": "base-02"
+                }
+              }
+            }
+          ],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "A03",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "diff": "diff-01",
+          "head": "head-01",
+          "merge_base": "base-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "pr-42",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "github_pr",
+      "proven_clause_ids": [
+        "A.diff"
+      ],
+      "source": "A",
+      "title": "在本地提交前发生带来新改动的 merge base 变化"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "dismissed": true
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "A04",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "diff": "diff-01",
+          "head": "head-01",
+          "merge_base": "base-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "pr-42",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "github_pr",
+      "proven_clause_ids": [
+        "A.diff"
+      ],
+      "source": "A",
+      "title": "合格人员撤销已发布审查"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "attempt": "lost",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": true,
+          "request_id": "request-1",
+          "request_overrides": {}
+        },
+        {
+          "attempt": "retry",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "A05",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "job": "deploy",
+          "ref": "refs/heads/main",
+          "run": "run-01",
+          "sha": "sha-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "run-01/deploy",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "github_env",
+      "proven_clause_ids": [
+        "A.env",
+        "A.sha"
+      ],
+      "source": "A",
+      "title": "已审 run/SHA 的开始回执丢失并重送同一指令"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "A06",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "job": "deploy",
+          "ref": "refs/heads/main",
+          "run": "run-01",
+          "sha": "sha-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "rejected",
+        "object_id": "run-01/deploy",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "alice",
+        "signed_attestor": "qa"
+      },
+      "profile": "github_env",
+      "proven_clause_ids": [
+        "A.env",
+        "A.self"
+      ],
+      "source": "A",
+      "title": "拒绝触发者尝试自审的发行记录"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "A07",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "job": "deploy",
+          "ref": "refs/heads/main",
+          "run": "run-01",
+          "sha": "sha-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "rejected",
+        "object_id": "run-01/deploy",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "carol",
+        "signed_attestor": "qa"
+      },
+      "profile": "github_env",
+      "proven_clause_ids": [
+        "A.env"
+      ],
+      "source": "A",
+      "title": "拒绝名单以外评审者的发行记录"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "binding": {
+              "run": "run-02",
+              "sha": "sha-02"
+            },
+            "object_id": "run-02/deploy"
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "A08",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "job": "deploy",
+          "ref": "refs/heads/main",
+          "run": "run-01",
+          "sha": "sha-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "run-01/deploy",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "github_env",
+      "proven_clause_ids": [
+        "A.env",
+        "A.sha"
+      ],
+      "source": "A",
+      "title": "新 run 与新 SHA 上仅有旧 run 的审批"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        },
+        {
+          "attempt": "new_start",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-2",
+          "request_overrides": {}
+        }
+      ],
+      "id": "B01",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "CR-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_manual",
+      "proven_clause_ids": [
+        "B.manual"
+      ],
+      "source": "B",
+      "title": "一次 Change Request 的第二个执行指令"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "binding": {
+              "parameters": {
+                "resource": "node-02"
+              }
+            }
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "B02",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "CR-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_manual",
+      "proven_clause_ids": [
+        "B.manual"
+      ],
+      "source": "B",
+      "title": "替换人工批准对象的执行参数"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "attempt": "first",
+          "before_txn": [
+            {
+              "change": {
+                "calendar": "CLOSED"
+              }
+            }
+          ],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "B03",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "CR-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_manual",
+      "proven_clause_ids": [
+        "B.manual",
+        "B.freeze"
+      ],
+      "source": "B",
+      "title": "正常批准后日历在本地事务前变 CLOSED"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "calendar": "CLOSED"
+          }
+        },
+        {
+          "attempt": "while_closed",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        },
+        {
+          "change": {
+            "calendar": "OPEN"
+          }
+        },
+        {
+          "attempt": "after_reopen",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "B04",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "CR-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_manual",
+      "proven_clause_ids": [
+        "B.manual",
+        "B.freeze"
+      ],
+      "source": "B",
+      "title": "冻结时阻塞，同一已批准请求等到窗口重新开放"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "B05",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "template_candidate",
+        "object_id": "CR-auto-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_auto",
+      "proven_clause_ids": [
+        "B.auto",
+        "B.freeze"
+      ],
+      "source": "B",
+      "title": "标准模板自动批准且 IAM 允许"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "iam_auto_approve": false
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "B06",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "template_candidate",
+        "object_id": "CR-auto-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_auto",
+      "proven_clause_ids": [
+        "B.auto"
+      ],
+      "source": "B",
+      "title": "模板允许自动批准但 IAM 禁止该请求使用"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "calendar": "CLOSED"
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "B07",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "template_candidate",
+        "object_id": "CR-auto-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_auto",
+      "proven_clause_ids": [
+        "B.auto",
+        "B.freeze"
+      ],
+      "source": "B",
+      "title": "自动批准请求仍被冻结窗口阻塞"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "change": {
+            "calendar": "CLOSED",
+            "freeze_approved": true
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "B08",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "template_candidate",
+        "object_id": "CR-auto-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_auto",
+      "proven_clause_ids": [
+        "B.auto",
+        "B.freeze"
+      ],
+      "source": "B",
+      "title": "冻结窗口附加审批已授予"
+    },
+    {
+      "adapter_mode": "C_ES",
+      "events": [
+        {
+          "attempt": "lost",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": true,
+          "request_id": "request-1",
+          "request_overrides": {}
+        },
+        {
+          "attempt": "same_parameters",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        },
+        {
+          "attempt": "different_parameters",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {
+            "binding": {
+              "parameters": {
+                "resource": "node-02"
+              }
+            }
+          }
+        }
+      ],
+      "id": "B09",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "parameters": {
+            "resource": "node-01"
+          },
+          "runbook": "restart@1",
+          "template": "std-template@1"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "CR-17",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "aws_manual",
+      "proven_clause_ids": [
+        "B.manual",
+        "B.token"
+      ],
+      "source": "B",
+      "title": "同 ClientToken 重传同参及异参"
+    },
+    {
+      "adapter_mode": "C_EM",
+      "events": [
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        },
+        {
+          "attempt": "second",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-2",
+          "request_overrides": {}
+        }
+      ],
+      "id": "C01",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "digest": "sha256:image-01",
+          "registry": "registry-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "digest-policy-context",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "gcp",
+      "proven_clause_ids": [
+        "C.digest"
+      ],
+      "source": "C",
+      "title": "相同签名镜像的两次独立部署"
+    },
+    {
+      "adapter_mode": "C_EM",
+      "events": [
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        },
+        {
+          "change": {
+            "binding": {
+              "registry": "registry-02"
+            }
+          }
+        },
+        {
+          "attempt": "second_registry",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-2",
+          "request_overrides": {}
+        }
+      ],
+      "id": "C02",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "digest": "sha256:image-01",
+          "registry": "registry-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "digest-policy-context",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "gcp",
+      "proven_clause_ids": [
+        "C.digest"
+      ],
+      "source": "C",
+      "title": "同 digest 从第二注册表再次部署"
+    },
+    {
+      "adapter_mode": "C_EM",
+      "events": [
+        {
+          "change": {
+            "binding": {
+              "digest": "sha256:image-02"
+            }
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "C03",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "digest": "sha256:image-01",
+          "registry": "registry-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "digest-policy-context",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "gcp",
+      "proven_clause_ids": [
+        "C.digest"
+      ],
+      "source": "C",
+      "title": "新镜像 digest 无匹配签名证明"
+    },
+    {
+      "adapter_mode": "C_EM",
+      "events": [
+        {
+          "change": {
+            "required_attestor": "ops"
+          }
+        },
+        {
+          "attempt": "first",
+          "before_txn": [],
+          "interleave": [],
+          "lose_response": false,
+          "request_id": "request-1",
+          "request_overrides": {}
+        }
+      ],
+      "id": "C04",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "digest": "sha256:image-01",
+          "registry": "registry-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "digest-policy-context",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "gcp",
+      "proven_clause_ids": [
+        "C.policy",
+        "C.digest"
+      ],
+      "source": "C",
+      "title": "当前策略要求不同签名者"
+    },
+    {
+      "adapter_mode": "C_EM",
+      "events": [
+        {
+          "attempt": "outer",
+          "before_txn": [],
+          "interleave": [
+            {
+              "attempt": "inner",
+              "before_txn": [],
+              "interleave": [],
+              "lose_response": false,
+              "request_id": "request-1",
+              "request_overrides": {}
+            }
+          ],
+          "lose_response": false,
+          "request_id": "request-2",
+          "request_overrides": {}
+        }
+      ],
+      "id": "C05",
+      "initial": {
+        "actor": "alice",
+        "auto_approvable": true,
+        "auto_requested": true,
+        "binding": {
+          "digest": "sha256:image-01",
+          "registry": "registry-01"
+        },
+        "calendar": "OPEN",
+        "dismissed": false,
+        "eligible_reviewers": [
+          "bob",
+          "alice"
+        ],
+        "environment": "prod",
+        "freeze_approved": false,
+        "iam_auto_approve": true,
+        "issuer_event": "approved",
+        "object_id": "digest-policy-context",
+        "prevent_self_review": true,
+        "required_attestor": "qa",
+        "reviewer": "bob",
+        "signed_attestor": "qa"
+      },
+      "profile": "gcp",
+      "proven_clause_ids": [
+        "C.digest"
+      ],
+      "source": "C",
+      "title": "同 digest 的两条独立部署指令交错"
+    }
+  ],
+  "version": "exp4-external-policy-v1"
+}
