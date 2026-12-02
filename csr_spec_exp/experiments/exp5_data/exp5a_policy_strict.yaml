@@ -1,0 +1,5 @@
+publicKey: jianghua/exp5/conforma_runtime/strict.pub
+sources:
+  - name: local-slsa-subject
+    policy:
+      - file::./csr_spec_exp/experiments/exp5_data/rego

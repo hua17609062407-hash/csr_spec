@@ -1,0 +1,6 @@
+[
+  {"id": "T1_initial_D0", "artifact": "D0", "policy": "exp5a_conforma_policy.yaml", "success": true, "violation": null},
+  {"id": "T2_mutated_D1", "artifact": "D1", "policy": "exp5a_conforma_policy.yaml", "success": false, "violation": "builtin.image.signature_check"},
+  {"id": "T3_rollback_D0", "artifact": "D0", "policy": "exp5a_conforma_policy.yaml", "success": true, "violation": null},
+  {"id": "T4_policy_drift", "artifact": "D0", "policy": "exp5a_policy_strict.yaml", "success": false, "violation": "builtin.image.signature_check"}
+]
