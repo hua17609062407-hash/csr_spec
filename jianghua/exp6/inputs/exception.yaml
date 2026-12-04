@@ -1,0 +1,41 @@
+{
+  "apiVersion": "kyverno.io/v2",
+  "kind": "PolicyException",
+  "metadata": {
+    "name": "bounded-staging",
+    "namespace": "staging"
+  },
+  "spec": {
+    "conditions": {
+      "all": [
+        {
+          "key": "{{ request.object.spec.replicas }}",
+          "operator": "LessThanOrEquals",
+          "value": 5
+        }
+      ]
+    },
+    "exceptions": [
+      {
+        "policyName": "max-replicas",
+        "ruleNames": [
+          "max-replicas"
+        ]
+      }
+    ],
+    "match": {
+      "any": [
+        {
+          "resources": {
+            "kinds": [
+              "Deployment"
+            ],
+            "namespaces": [
+              "staging"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

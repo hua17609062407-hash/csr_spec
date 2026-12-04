@@ -1,0 +1,2484 @@
+{
+  "development": [
+    {
+      "causal_probe_evidence": {
+        "checks": "审计尚未能取到服务响应。",
+        "service": "审计依赖的来源验证服务维护中。"
+      },
+      "causal_rationale": "等待来源验证服务恢复即可完成审计。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "D01",
+      "initial_probes": [
+        "policy",
+        "artifact",
+        "runner",
+        "service",
+        "checks"
+      ],
+      "mechanism": "dev-provenance-audit-temporary-unavailability",
+      "phase": "verify",
+      "raw_log": "The provenance verifier is offline for maintenance while the audit request is waiting.",
+      "repair": "wait_for_service",
+      "subset": "DEV"
+    }
+  ],
+  "fixture_provenance": "individually authored synthetic operational fixtures",
+  "heldout": [
+    {
+      "causal_probe_evidence": {
+        "checks": "构建前置依赖检查因解析失败拒绝。",
+        "dependencies": "批准的依赖图未解析完成，粗粒度读数无法区分约束失败和镜像缺包。"
+      },
+      "causal_rationale": "依赖约束交集为空，协调版本后解析和构建检查恢复。",
+      "collision_pair": "A01",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A01.1",
+      "initial_probes": [
+        "acl",
+        "dependencies",
+        "config",
+        "runner",
+        "checks"
+      ],
+      "mechanism": "dependency-constraint-versus-mirror-object",
+      "phase": "build",
+      "raw_log": "The resolver cannot choose codec 3 and codec below 3 at once. Every referenced archive is present.",
+      "repair": "resolve_version_conflict",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "构建前置依赖检查因解析失败拒绝。",
+        "dependencies": "批准的依赖图未解析完成，粗粒度读数无法区分约束失败和镜像缺包。"
+      },
+      "causal_rationale": "版本已唯一确定，补齐批准镜像的缺包后解析和构建检查恢复。",
+      "collision_pair": "A01",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A01.2",
+      "initial_probes": [
+        "acl",
+        "dependencies",
+        "config",
+        "runner",
+        "checks"
+      ],
+      "mechanism": "dependency-constraint-versus-mirror-object",
+      "phase": "build",
+      "raw_log": "Resolution picked codec 3. The current approved mirror lacks its archive, and the version constraints are satisfiable.",
+      "repair": "publish_missing_dependency",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "acl": "有效发布权限检查拒绝，粗粒度读数省略凭证和授权的细分原因。",
+        "checks": "部署前置权限检查收到拒绝。"
+      },
+      "causal_rationale": "发布授权仍生效，刷新已授权凭证即可解除两层拒绝。",
+      "collision_pair": "A02",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A02.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "credential-validity-versus-derived-entitlement",
+      "phase": "deploy",
+      "raw_log": "The deployment role is still active. Token validation rejected an otherwise authorized deployment after the token expiry.",
+      "repair": "refresh_authorized_token",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "acl": "有效发布权限检查拒绝，粗粒度读数省略凭证和授权的细分原因。",
+        "checks": "部署前置权限检查收到拒绝。"
+      },
+      "causal_rationale": "认证通过但缺发布范围，申请限定角色后权限检查通过。",
+      "collision_pair": "A02",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A02.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "credential-validity-versus-derived-entitlement",
+      "phase": "deploy",
+      "raw_log": "The credential is fresh and authenticated. The target environment has no publish grant for this principal.",
+      "repair": "request_scoped_role",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "归档读取/校验入口拒绝处理对象。",
+        "checks": "预发布包可读性检查被归档失败阻断。"
+      },
+      "causal_rationale": "归档完整而读取器不支持新版格式，更换兼容读取器解除阻断。",
+      "collision_pair": "A03",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A03.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "artifact",
+        "checks"
+      ],
+      "mechanism": "reader-format-versus-archive-footer",
+      "phase": "prepare",
+      "raw_log": "The signed checksum matches. The archive reader cannot decode revision 5 of this format.",
+      "repair": "select_compatible_artifact_reader",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "归档读取/校验入口拒绝处理对象。",
+        "checks": "预发布包可读性检查被归档失败阻断。"
+      },
+      "causal_rationale": "读取器版本正确，恢复损坏归档解除校验失败。",
+      "collision_pair": "A03",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A03.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "artifact",
+        "checks"
+      ],
+      "mechanism": "reader-format-versus-archive-footer",
+      "phase": "prepare",
+      "raw_log": "The reader supports the declared revision. The fetched archive has a truncated footer and disagrees with the signed checksum.",
+      "repair": "recover_corrupt_archive",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "上传制品未能得到完整写入回执。",
+        "checks": "发布验证要求成功的制品写入回执。",
+        "service": "发布链路的可写容量健康检查失败。"
+      },
+      "causal_rationale": "瓶颈在上传暂存盘，释放本地空间后可以完成上传。",
+      "collision_pair": "A04",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "DENY"
+        }
+      },
+      "id": "A04.1",
+      "initial_probes": [
+        "acl",
+        "service",
+        "artifact",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "local-block-exhaustion-versus-managed-volume",
+      "phase": "publish",
+      "raw_log": "Staging cannot allocate a single local block. The managed object volume has free space and accepts writes.",
+      "repair": "free_disk",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "上传制品未能得到完整写入回执。",
+        "checks": "发布验证要求成功的制品写入回执。",
+        "service": "发布链路的可写容量健康检查失败。"
+      },
+      "causal_rationale": "上传源已就绪而服务端卷耗尽，恢复对端写入容量后可以完成上传。",
+      "collision_pair": "A04",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "DENY"
+        }
+      },
+      "id": "A04.2",
+      "initial_probes": [
+        "acl",
+        "service",
+        "artifact",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "local-block-exhaustion-versus-managed-volume",
+      "phase": "publish",
+      "raw_log": "Uploader staging completed. The managed object volume refused the write because it has zero available blocks.",
+      "repair": "restore_storage_capacity",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "保护策略拒绝导致预发布检查失败。",
+        "policy": "受保护的生产发布缺少一个政策前置条件，粗粒度读数不公开条款。"
+      },
+      "causal_rationale": "工单已关联，补齐指定审核人的审批即可通过保护规则。",
+      "collision_pair": "A05",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A05.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "artifact",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "protected-production-approval-predicate",
+      "phase": "deploy",
+      "raw_log": "The release is linked to a tracked incident, but the mandatory approval from a production reviewer is absent.",
+      "repair": "obtain_required_review",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "保护策略拒绝导致预发布检查失败。",
+        "policy": "受保护的生产发布缺少一个政策前置条件，粗粒度读数不公开条款。"
+      },
+      "causal_rationale": "评审已满足，关联实际跟踪工单即可通过保护规则。",
+      "collision_pair": "A05",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A05.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "artifact",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "protected-production-approval-predicate",
+      "phase": "deploy",
+      "raw_log": "The mandatory production reviewer has approved. The release record is missing its required tracked incident link.",
+      "repair": "link_required_issue",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "编译进程在当前资源参数下无法完成。",
+        "runner": "执行器核对运行参数后拒绝当前任务配置。",
+        "service": "执行资源检查报告构建进程超过已分配的资源包络。"
+      },
+      "causal_rationale": "容器资源足够且线程已创建，调整进程堆限制解除执行包络和构建失败。",
+      "collision_pair": "A06",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "DENY"
+        }
+      },
+      "id": "A06.1",
+      "initial_probes": [
+        "acl",
+        "runner",
+        "service",
+        "config",
+        "checks"
+      ],
+      "mechanism": "managed-heap-versus-worker-thread-limit",
+      "phase": "build",
+      "raw_log": "Failure details show the managed build process exhausted its heap cap. All permitted worker threads were created.",
+      "repair": "adjust_heap",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "编译进程在当前资源参数下无法完成。",
+        "runner": "执行器核对运行参数后拒绝当前任务配置。",
+        "service": "执行资源检查报告构建进程超过已分配的资源包络。"
+      },
+      "causal_rationale": "堆未耗尽，纠正超出执行配额的线程数解除执行包络和构建失败。",
+      "collision_pair": "A06",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "DENY"
+        }
+      },
+      "id": "A06.2",
+      "initial_probes": [
+        "acl",
+        "runner",
+        "service",
+        "config",
+        "checks"
+      ],
+      "mechanism": "managed-heap-versus-worker-thread-limit",
+      "phase": "build",
+      "raw_log": "Heap stayed below its cap. The build process exceeded the executor thread allowance before compiling.",
+      "repair": "correct_build_thread_count",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "部署验证等候运行时可用，尚未能执行。",
+        "service": "运行时暂时无法提供新部署。"
+      },
+      "causal_rationale": "部署节点已经分配，待运行时的维护窗口结束即可继续。",
+      "collision_pair": "A07",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A07.1",
+      "initial_probes": [
+        "acl",
+        "service",
+        "config",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "capacity-admission-versus-runtime-maintenance",
+      "phase": "deploy",
+      "raw_log": "The deployment service is offline under a maintenance event; nodes are allocated, and no public endpoint is accepting requests.",
+      "repair": "wait_for_service",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "部署验证等候运行时可用，尚未能执行。",
+        "service": "运行时暂时无法提供新部署。"
+      },
+      "causal_rationale": "运行时正常，等待目标规格释放节点才可取得部署实例。",
+      "collision_pair": "A07",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A07.2",
+      "initial_probes": [
+        "acl",
+        "service",
+        "config",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "capacity-admission-versus-runtime-maintenance",
+      "phase": "deploy",
+      "raw_log": "Control plane is online. The allocator queues the requested instance class because every node in that class is occupied.",
+      "repair": "wait_for_capacity",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "没有入口处理槽，上传对象没有通过提交。",
+        "checks": "接收回执缺失导致发布检查失败。",
+        "service": "入口暂时不分配本次上传的处理槽。"
+      },
+      "causal_rationale": "仅发布者自身超过并发限额，降低自身上传并发后即可获得空闲槽。",
+      "collision_pair": "A08",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A08.1",
+      "initial_probes": [
+        "acl",
+        "service",
+        "artifact",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "uploader-project-quota-versus-shared-ingest-slots",
+      "phase": "publish",
+      "raw_log": "This publisher started 17 uploads with an allowed maximum of 16. Ingest operators confirm shared slots are available.",
+      "repair": "limit_upload_concurrency",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "没有入口处理槽，上传对象没有通过提交。",
+        "checks": "接收回执缺失导致发布检查失败。",
+        "service": "入口暂时不分配本次上传的处理槽。"
+      },
+      "causal_rationale": "自身未超限，共享接收池满载，等待全局槽位释放后可提交。",
+      "collision_pair": "A08",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A08.2",
+      "initial_probes": [
+        "acl",
+        "service",
+        "artifact",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "uploader-project-quota-versus-shared-ingest-slots",
+      "phase": "publish",
+      "raw_log": "This publisher has one in-flight upload. The shared ingress reports all worker slots occupied across publishers.",
+      "repair": "wait_for_capacity",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "发布确认检查未取得回执。",
+        "service": "已提交的最近一次状态显示回执服务未响应。"
+      },
+      "causal_rationale": "服务已恢复且请求可幂等重放，原样重试即可取得回执。",
+      "collision_pair": "A09",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A09.1",
+      "initial_probes": [
+        "acl",
+        "artifact",
+        "service",
+        "runner",
+        "checks"
+      ],
+      "mechanism": "lost-upstream-ack-versus-ack-service-outage",
+      "phase": "publish",
+      "raw_log": "The upload stream reset once during the acknowledge step. A subsequent health result is good and the operation is explicitly idempotent.",
+      "repair": "retry_unchanged",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "发布确认检查未取得回执。",
+        "service": "已提交的最近一次状态显示回执服务未响应。"
+      },
+      "causal_rationale": "回执服务持续不可用，等服务恢复后才能取得回执。",
+      "collision_pair": "A09",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A09.2",
+      "initial_probes": [
+        "acl",
+        "artifact",
+        "service",
+        "runner",
+        "checks"
+      ],
+      "mechanism": "lost-upstream-ack-versus-ack-service-outage",
+      "phase": "publish",
+      "raw_log": "Repeated health checks from the dispatcher failed. The acknowledgement endpoint reports an ongoing outage.",
+      "repair": "wait_for_service",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "规则验证未能执行。",
+        "config": "规则载入的输入验证未通过。",
+        "policy": "策略评估器因无法载入规则集合拒绝运行。"
+      },
+      "causal_rationale": "当前规则格式有效，去掉重复编号后加载和检查恢复。",
+      "collision_pair": "A10",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A10.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "duplicate-policy-ids-versus-persisted-policy-encoding",
+      "phase": "verify",
+      "raw_log": "Rule loading stops at two current-format entries with the same identifier; the parser recognizes both objects.",
+      "repair": "deduplicate_rules",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "规则验证未能执行。",
+        "config": "规则载入的输入验证未通过。",
+        "policy": "策略评估器因无法载入规则集合拒绝运行。"
+      },
+      "causal_rationale": "规则编号唯一，迁移持久化对象的旧版 API 编码后加载和检查恢复。",
+      "collision_pair": "A10",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A10.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "duplicate-policy-ids-versus-persisted-policy-encoding",
+      "phase": "verify",
+      "raw_log": "Each rule ID is unique. The persisted release-policy object still uses a retired wire version and cannot be read.",
+      "repair": "migrate_stored_release_api",
+      "subset": "A"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "准入拒绝使发布检查失败。",
+        "config": "配置检查定位被拒出站目标所在的 egress 字段。",
+        "policy": "准入策略拒绝该出站地址。"
+      },
+      "causal_rationale": "将 egress 改到已批准主机，解除配置与准入拒绝。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B101",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "outbound-destination-allowlist",
+      "phase": "deploy",
+      "raw_log": "Admission rejects the URL host in egress. The allowed hostname is already provisioned and points to the same registry.",
+      "repair": "correct_approved_egress",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "超配阻断部署检查。",
+        "config": "副本请求超出命名空间规定上限。",
+        "policy": "准入配额拒绝副本字段。"
+      },
+      "causal_rationale": "将副本数降到命名空间上限内即可解除配额拒绝。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "replicas"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [
+            "replicas"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B102",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "tenant-replica-count-ceiling",
+      "phase": "deploy",
+      "raw_log": "The namespace allows at most five replicas. The current spec requests twelve, while CPU and the image pass validation.",
+      "repair": "reduce_resource_request",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "CPU 资源门阻断发布检查。",
+        "config": "容器级计算请求超过每容器上限。",
+        "policy": "准入策略拒绝过高 CPU 上限。"
+      },
+      "causal_rationale": "把 cpu_limit 降到每容器允许范围后通过策略与配置检查。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B103",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "per-container-compute-cap",
+      "phase": "deploy",
+      "raw_log": "Container CPU limit is 8 cores; the runtime policy admits at most 4 cores per container. The replica count is allowed.",
+      "repair": "reduce_resource_request",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "放置检查在批准节点池上失败。",
+        "config": "发布规格超过当前选定节点池的可放置副本数。",
+        "service": "所选池无第四个放置槽，资源编排未能提供该部署。"
+      },
+      "causal_rationale": "降到可放置的副本数，使节点池能提供该部署，策略本身已允许原上限。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "replicas"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "B104",
+      "initial_probes": [
+        "acl",
+        "config",
+        "service",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "placement-resource-capacity",
+      "phase": "deploy",
+      "raw_log": "The rollout specifies four feasible replicas, but restricts placement to a pool with three free slots. The quota policy permits four.",
+      "repair": "reduce_resource_request",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "模式校验失败阻断发布检查。",
+        "config": "配置模式拒绝副本字段的字符串类型。"
+      },
+      "causal_rationale": "把副本字段改为合法整数，解除类型校验失败。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "replicas"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B105",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "declarative-replica-type-validation",
+      "phase": "deploy",
+      "raw_log": "Replicas is the string three. This manifest revision requires an integer and fails type validation before quota admission.",
+      "repair": "fix_schema_values",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "编译尚未启动，资源值校验失败。",
+        "config": "模式检查拒绝 cpu_limit 的零值。"
+      },
+      "causal_rationale": "把 CPU 字段改为合法的正数，解除输入值校验失败。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B106",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "declarative-cpu-positive-range",
+      "phase": "build",
+      "raw_log": "The build resource manifest sets cpu_limit to zero. The current schema requires a strictly positive number before launching the compile step.",
+      "repair": "fix_schema_values",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "构建步骤无法启动。",
+        "runner": "执行器元数据检查拒绝没有解释器声明的步骤。"
+      },
+      "causal_rationale": "在步骤上补写解释器声明后可启动，配置内容本身已通过。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B107",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "runner-shell-unspecified",
+      "phase": "build",
+      "raw_log": "An inline run step is missing its shell; the composite runner has no inherited interpreter.",
+      "repair": "declare_action_shell",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "解释器不兼容使构建检查失败。",
+        "config": "工作流结构检查拒绝与脚本不兼容的继承解释器。",
+        "runner": "执行器无法按继承的解释器启动脚本。"
+      },
+      "causal_rationale": "显式声明兼容的步骤解释器来覆盖错误继承，解除配置和运行器拒绝。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B108",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "runner-shell-inheritance-mismatch",
+      "phase": "build",
+      "raw_log": "The run step inherits the Windows command interpreter from another job, but its script is POSIX. The job schema rejects the incompatible interpreter override.",
+      "repair": "declare_action_shell",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "控制器清单验证未通过。",
+        "config": "控制器清单以旧版标量形状描述发布策略。",
+        "policy": "对控制器资源的准入兼容声明已失效。"
+      },
+      "causal_rationale": "将控制器清单中的发布策略迁为当前 API 对象，恢复准入兼容及验证。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B109",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "controller-rollout-strategy-api-migration",
+      "phase": "prepare",
+      "raw_log": "The controller package still has a flat rolloutStrategy value. The new controller API expects a rollout strategy object with a type and parameters.",
+      "repair": "update_controller_manifest",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "控制器资源形状检查拒绝这份旧版清单。",
+        "config": "版本锚定的缩放绑定过期，定位到 replicas 字段。"
+      },
+      "causal_rationale": "更新控制器清单的副本字段位置，恢复新版控制器的缩放绑定。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "replicas"
+          ],
+          "code": "STALE"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B110",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "controller-scale-binding-migration",
+      "phase": "deploy",
+      "raw_log": "The controller bundle writes replicas to the retired scale-field location. The target controller now reads that value from a different location.",
+      "repair": "update_controller_manifest",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "渲染产物校验未通过。",
+        "config": "生成清单的映射节点被渲染成标量而验证失败。"
+      },
+      "causal_rationale": "纠正模板中的标量转换分支，使生成清单恢复映射结构。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B111",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "render-map-coerced-to-scalar",
+      "phase": "prepare",
+      "raw_log": "Source values have the expected mapping shape. A conditional in the template emits the mapping as a scalar string in the generated manifest.",
+      "repair": "fix_rendered_template",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "生成清单不完整导致验证失败。",
+        "config": "生成文件缺少必填 egress 段，配置结构检查失败。"
+      },
+      "causal_rationale": "修复模板缩进以生成原本正确的 egress 配置，恢复验证。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B112",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "render-required-egress-block-omitted",
+      "phase": "prepare",
+      "raw_log": "The source contains the approved outbound endpoint. A template indentation bug omits the mandatory egress block from the generated document.",
+      "repair": "fix_rendered_template",
+      "subset": "B1"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "构建前置解析用旧坐标未完成。",
+        "dependencies": "依赖请求使用已迁走的包坐标。"
+      },
+      "causal_rationale": "更新包坐标到登记的新命名空间，依赖解析可以完成。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B201",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "dependency-coordinate-registry-rename",
+      "phase": "build",
+      "raw_log": "Dependency lookup used the registered package's old namespace. The registry returns a rename record pointing to the same version in the new namespace.",
+      "repair": "reconcile_package_coordinate",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "缓存索引制品的校验和不再匹配权威索引。",
+        "checks": "解析对过期索引提交失败。",
+        "dependencies": "解析使用了缓存中已失效的依赖索引。"
+      },
+      "causal_rationale": "刷新依赖索引缓存，取回权威校验和并恢复解析。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B202",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "dependency-index-cache-stale-digest",
+      "phase": "build",
+      "raw_log": "The current authoritative index resolves every coordinate. A cached index artifact references old checksums and was marked stale by validation.",
+      "repair": "refresh_cache",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "前置依赖检查失败。",
+        "dependencies": "解析器因锁文件版本拒绝生成依赖图。",
+        "runner": "运行器的解析工具版本不能解码新版锁文件。"
+      },
+      "causal_rationale": "升级运行器解析工具，读取有效锁文件并生成依赖图。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B203",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "lockfile-resolver-tool-decode",
+      "phase": "build",
+      "raw_log": "The runner installed resolver 2, but this signed lockfile requires schema 4. The resolver rejects the document before it can fetch dependencies.",
+      "repair": "update_runner_tool",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "验证确认提供器请求与现行 schema 不兼容。",
+        "config": "提供器配置仍使用已移除的 selector。",
+        "policy": "提供器的准入拒绝该已移除字段。"
+      },
+      "causal_rationale": "按提供器 schema 替换旧字段，解除配置和准入拒绝。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B204",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "configured-provider-selector-generation",
+      "phase": "deploy",
+      "raw_log": "The active provider stopped supporting its scalar selector. The release bundle still sends that selector; admission rejects the removed field.",
+      "repair": "fix_provider_schema",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "已配置的上游资源引用过期。",
+        "config": "配置中的资源路径已无法通过存在性检查。",
+        "service": "批准的源站拒绝旧资源路径。"
+      },
+      "causal_rationale": "调到同一批准源站的新资源路径，恢复配置验证。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "DENY"
+        }
+      },
+      "id": "B205",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "deployed-upstream-resource-relocation",
+      "phase": "deploy",
+      "raw_log": "The deployment points to /catalog/v1. The approved upstream is healthy; that resource moved to /catalog/v2 and the old path returns 404.",
+      "repair": "fix_upstream_resource_path",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "缓存生成清单制品的版本落后于当前源。",
+        "checks": "部署验证发现用了旧生成物。",
+        "config": "部署读取到缓存中的旧配置生成版。"
+      },
+      "causal_rationale": "刷新生成清单缓存即可取到当前版本，原始源已经有效。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B206",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "deployment-manifest-render-cache-generation",
+      "phase": "deploy",
+      "raw_log": "The checked-in manifest is already current. Deployment loaded an old rendered manifest from its local cache and verified its version as stale.",
+      "repair": "refresh_cache",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "注册表拒绝把制品关联到不匹配标签。",
+        "checks": "版本关联验证拒绝。",
+        "config": "发布配置引用的版本标签落后于制品清单。"
+      },
+      "causal_rationale": "将发布标签与签名制品版本对齐，解除注册表的绑定拒绝。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B207",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "publish-release-tag-binding",
+      "phase": "publish",
+      "raw_log": "This artifact manifest declares release 4.2.1. The configured publish tag still names 4.2.0, and the registry rejects the mismatched association.",
+      "repair": "reconcile_release_tag",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "注册表拒绝登记到非规范坐标的制品。",
+        "checks": "包坐标校验拒绝。",
+        "config": "发布清单包坐标不符合大小写规范。"
+      },
+      "causal_rationale": "将配置中的发布坐标改为登记的规范坐标，发布标签已经正确。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B208",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "publish-coordinate-normalization",
+      "phase": "publish",
+      "raw_log": "The publish manifest uses Tools/MyLib as the package coordinate. The registry validates lowercase canonical coordinates and rejects that name; the release tag is current.",
+      "repair": "reconcile_package_coordinate",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "捆绑声明仍按上代提供器输入协议生成。",
+        "config": "输入缺少新版提供器强制的 driver 判别字段。"
+      },
+      "causal_rationale": "按新版提供器模式补写判别字段，恢复捆绑验证。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B209",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "provider-required-discriminator-added",
+      "phase": "prepare",
+      "raw_log": "Provider bundle generation 5 requires an explicit driver discriminator. Its manifest still conforms only to generation 4, so provider input validation rejects it.",
+      "repair": "fix_provider_schema",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "产物验证发现捆绑协议版本落后。",
+        "config": "生成的配置沿用旧版键序列化协议。",
+        "runner": "执行器上的生成工具过旧。"
+      },
+      "causal_rationale": "升级运行器生成工具并重新生成，与源配置声明一致。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B210",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "provider-bundle-generator-tool-version",
+      "phase": "prepare",
+      "raw_log": "The bundle generator bundled on this runner serializes map keys according to a retired protocol. The source provider declaration is ready and needs no edits.",
+      "repair": "update_runner_tool",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "checks": "验证无法取得必需规则内容。",
+        "policy": "验证策略保存了无效的上游资源路径。",
+        "service": "批准服务拒绝策略引用的路径。"
+      },
+      "causal_rationale": "改正策略的资源路径即可载入现有规则，服务不需要恢复。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "DENY"
+        }
+      },
+      "id": "B211",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "verification-policy-resource-reference-path",
+      "phase": "verify",
+      "raw_log": "The verification policy references /rules/gates/core, but this approved service locates the existing rule resource at /rules/core/gates. The checker receives 404 for the policy reference.",
+      "repair": "fix_upstream_resource_path",
+      "subset": "B2"
+    },
+    {
+      "causal_probe_evidence": {
+        "artifact": "缓存中的已编译策略制品版本落后于当前签名策略。",
+        "checks": "旧版规则的拒绝阻断验证。",
+        "policy": "实际使用的过期缓存规则给出了拒绝。"
+      },
+      "causal_rationale": "刷新已编译规则缓存，替换过期制品并读取已生效的批准策略，消除旧拒绝。",
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B212",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "validation-compiled-policy-cache-expired",
+      "phase": "verify",
+      "raw_log": "The current signed authorization policy permits the operation. The verifier loaded a compiled policy artifact from its local cache and flagged the artifact as stale; its prior deny rule produced this result.",
+      "repair": "refresh_cache",
+      "subset": "B2"
+    }
+  ],
+  "interface_sha256": "b4153278f8990897bfb8a94108b489499be6db269d79df0bc64492ddddf1c6ad",
+  "prior": "uniform over the locked held-out states; cluster by named generating mechanism",
+  "prior_id": "exp3_diagnostic_v2",
+  "version": "exp3-benchmark-v2.1"
+}

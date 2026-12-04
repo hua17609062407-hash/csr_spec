@@ -1,0 +1,27 @@
+{
+  "contract_id": "evolution",
+  "schema_version": "csr-spec-v2",
+  "grant_key_template": null,
+  "state_keys": {
+    "calendar": {
+      "etcd_key": "/change/calendar",
+      "observability": "etcd_native_linearizable"
+    }
+  },
+  "predicates": {
+    "calendar": {
+      "kind": "runtime_predicate",
+      "state_ref": "calendar",
+      "expr": "value == 'OPEN'"
+    }
+  },
+  "justification": {
+    "ref": "calendar"
+  },
+  "consumption": {
+    "mode": "multi_use"
+  },
+  "idempotency": {
+    "mode": "unspecified"
+  }
+}

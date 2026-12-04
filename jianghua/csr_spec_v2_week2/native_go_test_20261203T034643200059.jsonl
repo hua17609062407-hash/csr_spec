@@ -1,0 +1,149 @@
+go: downloading github.com/oklog/ulid/v2 v2.1.2
+go: downloading k8s.io/api v0.37.3
+go: downloading k8s.io/apimachinery v0.37.3
+go: downloading k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3
+go: downloading sigs.k8s.io/controller-runtime v0.25.3
+go: downloading github.com/stretchr/testify v1.12.1
+go: downloading k8s.io/apiextensions-apiserver v0.37.3
+go: downloading sigs.k8s.io/yaml v1.6.0
+go: downloading github.com/bmatcuk/doublestar/v4 v4.10.7
+go: downloading github.com/go-logr/logr v1.4.4
+go: downloading github.com/go-logr/zapr v1.3.0
+go: downloading go.uber.org/zap v1.28.0
+go: downloading k8s.io/klog/v2 v2.140.0
+go: downloading github.com/google/go-containerregistry v0.22.1
+go: downloading sigs.k8s.io/randfill v1.0.0
+go: downloading k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad
+go: downloading sigs.k8s.io/structured-merge-diff/v6 v6.4.2
+go: downloading github.com/evanphx/json-patch/v5 v5.9.11
+go: downloading github.com/prometheus/client_golang v1.25.0
+go: downloading github.com/evanphx/json-patch v5.9.11+incompatible
+go: downloading k8s.io/client-go v0.37.3
+go: downloading gopkg.in/evanphx/json-patch.v4 v4.13.0
+go: downloading go.yaml.in/yaml/v2 v2.4.4
+go: downloading gopkg.in/inf.v0 v0.9.1
+go: downloading sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730
+go: downloading go.uber.org/multierr v1.11.0
+go: downloading github.com/json-iterator/go v1.1.12
+go: downloading github.com/beorn7/perks v1.0.1
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/prometheus/client_model v0.6.3
+go: downloading github.com/prometheus/common v0.72.0
+go: downloading github.com/prometheus/procfs v0.23.0
+go: downloading google.golang.org/protobuf v1.36.12
+go: downloading github.com/opencontainers/go-digest v1.0.0
+go: downloading github.com/fxamacker/cbor/v2 v2.9.2
+go: downloading golang.org/x/net v0.63.0
+go: downloading go.yaml.in/yaml/v3 v3.0.6
+go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+go: downloading github.com/google/gnostic-models v0.7.1
+go: downloading github.com/go-openapi/jsonreference v1.0.0
+go: downloading github.com/go-openapi/swag v0.28.0
+go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+go: downloading github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee
+go: downloading golang.org/x/sys v0.50.0
+go: downloading golang.org/x/term v0.48.0
+go: downloading golang.org/x/time v0.16.0
+go: downloading golang.org/x/oauth2 v0.38.0
+go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+go: downloading github.com/go-openapi/jsonpointer v1.0.0
+go: downloading github.com/x448/float16 v0.8.4
+go: downloading github.com/go-openapi/swag/cmdutils v0.28.0
+go: downloading github.com/go-openapi/swag/conv v0.28.0
+go: downloading github.com/go-openapi/swag/fileutils v0.28.0
+go: downloading github.com/go-openapi/swag/jsonutils v0.28.0
+go: downloading github.com/go-openapi/swag/loading v0.28.0
+go: downloading github.com/go-openapi/swag/mangling v0.28.0
+go: downloading github.com/go-openapi/swag/netutils v0.28.0
+go: downloading github.com/go-openapi/swag/stringutils v0.28.0
+go: downloading github.com/go-openapi/swag/typeutils v0.28.0
+go: downloading github.com/go-openapi/swag/yamlutils v0.28.0
+go: downloading github.com/google/uuid v1.6.0
+go: downloading github.com/emicklei/go-restful/v3 v3.13.0
+go: downloading golang.org/x/text v0.44.0
+go: downloading github.com/go-openapi/swag/pools v0.28.0
+{"Time":"2026-12-03T03:47:22.820250117Z","Action":"start","Package":"github.com/akuity/kargo/api/v1alpha1"}
+{"Time":"2026-12-03T03:47:22.826218389Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable"}
+{"Time":"2026-12-03T03:47:22.826407484Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable","Output":"=== RUN   TestStage_IsFreightAvailable\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826484298Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_is_nil"}
+{"Time":"2026-12-03T03:47:22.826522496Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_is_nil","Output":"=== RUN   TestStage_IsFreightAvailable/stage_is_nil\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826553743Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_is_nil","Output":"--- PASS: TestStage_IsFreightAvailable/stage_is_nil (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826573156Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_is_nil","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.826602789Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_nil"}
+{"Time":"2026-12-03T03:47:22.826638764Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_nil","Output":"=== RUN   TestStage_IsFreightAvailable/freight_is_nil\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826664006Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_nil","Output":"--- PASS: TestStage_IsFreightAvailable/freight_is_nil (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826684853Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_nil","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.826702173Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_and_freight_are_in_different_namespaces"}
+{"Time":"2026-12-03T03:47:22.826720263Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_and_freight_are_in_different_namespaces","Output":"=== RUN   TestStage_IsFreightAvailable/stage_and_freight_are_in_different_namespaces\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826744053Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_and_freight_are_in_different_namespaces","Output":"--- PASS: TestStage_IsFreightAvailable/stage_and_freight_are_in_different_namespaces (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826763106Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_and_freight_are_in_different_namespaces","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.82678177Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_approved_for_stage_but_stage_does_not_request_freight_from_its_origin"}
+{"Time":"2026-12-03T03:47:22.826798204Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_approved_for_stage_but_stage_does_not_request_freight_from_its_origin","Output":"=== RUN   TestStage_IsFreightAvailable/freight_is_approved_for_stage_but_stage_does_not_request_freight_from_its_origin\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826834437Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_approved_for_stage_but_stage_does_not_request_freight_from_its_origin","Output":"--- PASS: TestStage_IsFreightAvailable/freight_is_approved_for_stage_but_stage_does_not_request_freight_from_its_origin (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826859685Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_approved_for_stage_but_stage_does_not_request_freight_from_its_origin","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.826884287Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_approved_for_stage_and_stage_requests_freight_from_its_origin"}
+{"Time":"2026-12-03T03:47:22.826900959Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_approved_for_stage_and_stage_requests_freight_from_its_origin","Output":"=== RUN   TestStage_IsFreightAvailable/freight_is_approved_for_stage_and_stage_requests_freight_from_its_origin\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826932979Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_approved_for_stage_and_stage_requests_freight_from_its_origin","Output":"--- PASS: TestStage_IsFreightAvailable/freight_is_approved_for_stage_and_stage_requests_freight_from_its_origin (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.826951985Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_approved_for_stage_and_stage_requests_freight_from_its_origin","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.826970501Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_accepts_freight_direct_from_origin"}
+{"Time":"2026-12-03T03:47:22.826987461Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_accepts_freight_direct_from_origin","Output":"=== RUN   TestStage_IsFreightAvailable/stage_accepts_freight_direct_from_origin\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827009039Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_accepts_freight_direct_from_origin","Output":"--- PASS: TestStage_IsFreightAvailable/stage_accepts_freight_direct_from_origin (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827028652Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/stage_accepts_freight_direct_from_origin","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.827046519Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream;_soak_not_required"}
+{"Time":"2026-12-03T03:47:22.82706252Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream;_soak_not_required","Output":"=== RUN   TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream;_soak_not_required\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827091919Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream;_soak_not_required","Output":"--- PASS: TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream;_soak_not_required (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.82711048Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream;_soak_not_required","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.827127206Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_no_longestCompletedSoak;_soak_required"}
+{"Time":"2026-12-03T03:47:22.827143176Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_no_longestCompletedSoak;_soak_required","Output":"=== RUN   TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_no_longestCompletedSoak;_soak_required\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827174301Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_no_longestCompletedSoak;_soak_required","Output":"--- PASS: TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_no_longestCompletedSoak;_soak_required (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.82719356Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_no_longestCompletedSoak;_soak_required","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.82722691Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_but_not_elapsed"}
+{"Time":"2026-12-03T03:47:22.827244128Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_but_not_elapsed","Output":"=== RUN   TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_but_not_elapsed\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827266648Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_but_not_elapsed","Output":"--- PASS: TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_but_not_elapsed (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827288641Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_but_not_elapsed","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.827306435Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_and_is_elapsed"}
+{"Time":"2026-12-03T03:47:22.827322982Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_and_is_elapsed","Output":"=== RUN   TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_and_is_elapsed\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827344984Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_and_is_elapsed","Output":"--- PASS: TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_and_is_elapsed (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827363677Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_is_verified_in_an_upstream_stage_with_longestCompletedSoak;_soak_required_and_is_elapsed","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.827380529Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_one_upstream_stage,_but_not_all"}
+{"Time":"2026-12-03T03:47:22.827396628Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_one_upstream_stage,_but_not_all","Output":"=== RUN   TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_one_upstream_stage,_but_not_all\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827419936Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_one_upstream_stage,_but_not_all","Output":"--- PASS: TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_one_upstream_stage,_but_not_all (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827438898Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_one_upstream_stage,_but_not_all","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.827462949Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_all_upstream_stages"}
+{"Time":"2026-12-03T03:47:22.827479175Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_all_upstream_stages","Output":"=== RUN   TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_all_upstream_stages\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.82750043Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_all_upstream_stages","Output":"--- PASS: TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_all_upstream_stages (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827519065Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/availability_strategy_all_+_freight_is_verified_and_soaked_in_all_upstream_stages","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.827536212Z","Action":"run","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_from_origin_not_requested"}
+{"Time":"2026-12-03T03:47:22.827551952Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_from_origin_not_requested","Output":"=== RUN   TestStage_IsFreightAvailable/freight_from_origin_not_requested\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827572116Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_from_origin_not_requested","Output":"--- PASS: TestStage_IsFreightAvailable/freight_from_origin_not_requested (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827591466Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable/freight_from_origin_not_requested","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.82761181Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable","Output":"--- PASS: TestStage_IsFreightAvailable (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.827630097Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Test":"TestStage_IsFreightAvailable","Elapsed":0}
+{"Time":"2026-12-03T03:47:22.827646119Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:22.828052012Z","Action":"output","Package":"github.com/akuity/kargo/api/v1alpha1","Output":"ok  \tgithub.com/akuity/kargo/api/v1alpha1\t0.007s\n"}
+{"Time":"2026-12-03T03:47:22.828116359Z","Action":"pass","Package":"github.com/akuity/kargo/api/v1alpha1","Elapsed":0.008}
+{"Time":"2026-12-03T03:47:55.370107731Z","Action":"start","Package":"github.com/akuity/kargo/pkg/api"}
+{"Time":"2026-12-03T03:47:55.39848414Z","Action":"run","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage"}
+{"Time":"2026-12-03T03:47:55.398648208Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage","Output":"=== RUN   TestListFreightAvailableToStage\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.398884392Z","Action":"run","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/error_getting_Warehouse"}
+{"Time":"2026-12-03T03:47:55.398905379Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/error_getting_Warehouse","Output":"=== RUN   TestListFreightAvailableToStage/error_getting_Warehouse\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.614675537Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/error_getting_Warehouse","Output":"--- PASS: TestListFreightAvailableToStage/error_getting_Warehouse (0.22s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.614778128Z","Action":"pass","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/error_getting_Warehouse","Elapsed":0.22}
+{"Time":"2026-12-03T03:47:55.614816654Z","Action":"run","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/Warehouse_not_found"}
+{"Time":"2026-12-03T03:47:55.614836311Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/Warehouse_not_found","Output":"=== RUN   TestListFreightAvailableToStage/Warehouse_not_found\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.618105566Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/Warehouse_not_found","Output":"--- PASS: TestListFreightAvailableToStage/Warehouse_not_found (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.618129412Z","Action":"pass","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/Warehouse_not_found","Elapsed":0}
+{"Time":"2026-12-03T03:47:55.618158711Z","Action":"run","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/error_listing_Freight"}
+{"Time":"2026-12-03T03:47:55.618177453Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/error_listing_Freight","Output":"=== RUN   TestListFreightAvailableToStage/error_listing_Freight\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.622562474Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/error_listing_Freight","Output":"--- PASS: TestListFreightAvailableToStage/error_listing_Freight (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.62259195Z","Action":"pass","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/error_listing_Freight","Elapsed":0}
+{"Time":"2026-12-03T03:47:55.622617183Z","Action":"run","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/success"}
+{"Time":"2026-12-03T03:47:55.622666111Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/success","Output":"=== RUN   TestListFreightAvailableToStage/success\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.626899321Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/success","Output":"--- PASS: TestListFreightAvailableToStage/success (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.62692859Z","Action":"pass","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage/success","Elapsed":0}
+{"Time":"2026-12-03T03:47:55.626970191Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage","Output":"--- PASS: TestListFreightAvailableToStage (0.23s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.627013246Z","Action":"pass","Package":"github.com/akuity/kargo/pkg/api","Test":"TestListFreightAvailableToStage","Elapsed":0.23}
+{"Time":"2026-12-03T03:47:55.627033456Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-03T03:47:55.632459821Z","Action":"output","Package":"github.com/akuity/kargo/pkg/api","Output":"ok  \tgithub.com/akuity/kargo/pkg/api\t0.262s\n"}
+{"Time":"2026-12-03T03:47:55.632495345Z","Action":"pass","Package":"github.com/akuity/kargo/pkg/api","Elapsed":0.262}

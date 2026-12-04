@@ -1,0 +1,28 @@
+{
+  "contract_id": "evolution",
+  "schema_version": "csr-spec-v2",
+  "grant_key_template": null,
+  "state_keys": {
+    "artifact": {
+      "etcd_key": "/change/artifact",
+      "observability": "etcd_native_linearizable"
+    }
+  },
+  "predicates": {
+    "binding": {
+      "kind": "content_identity",
+      "state_ref": "artifact",
+      "expected_from": "request.expected_digest",
+      "digest_representation": "canonical_json"
+    }
+  },
+  "justification": {
+    "ref": "binding"
+  },
+  "consumption": {
+    "mode": "multi_use"
+  },
+  "idempotency": {
+    "mode": "unspecified"
+  }
+}

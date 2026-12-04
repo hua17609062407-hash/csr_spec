@@ -1,0 +1,58 @@
+contract_id: gcp
+schema_version: csr-spec-v2
+state_keys:
+  artifact:
+    etcd_key: /artifact/app
+    observability: external_mirrored
+    max_sync_lag_note: The publisher synchronizes the upstream artifact before the snapshot. etcd only locks its local
+      mirror.
+  policy:
+    etcd_key: /policy/ver
+    observability: etcd_native_linearizable
+  clock:
+    etcd_key: /clock
+    observability: etcd_native_linearizable
+  attestation:
+    etcd_key: /attestor/evidence
+    observability: external_mirrored
+    max_sync_lag_note: The verification facts are supplied by the upstream publisher.
+predicates:
+  time_window:
+    kind: runtime_predicate
+    state_ref: clock
+    expr: grant.valid_from <= value < grant.expires_at
+  policy_pinned:
+    kind: issuance_revision
+    state_ref: policy
+    pinned_from: grant.versions.policy
+  signed_digest:
+    kind: content_identity
+    state_ref: artifact
+    expected_from: evidence.artifact_digest
+    value_field: content
+    digest_representation: canonical_json
+  request_matches_digest:
+    kind: runtime_predicate
+    state_ref: artifact
+    expr: value.content.digest == request.binding.digest
+  trusted_attestor:
+    kind: runtime_predicate
+    state_ref: attestation
+    expr: grant.basis.issuer_event == 'approved' and value.signed_attestor == state.policy.required_attestor
+justification:
+  all_of:
+  - ref: time_window
+  - ref: policy_pinned
+  - ref: signed_digest
+  - ref: request_matches_digest
+  - ref: trusted_attestor
+consumption:
+  mode: multi_use
+idempotency:
+  mode: body_digest
+  ledger_key_template: /release_ledger/{request.request_id}
+  body_digest_fields:
+  - object_id
+  - environment
+  - actor
+  - binding

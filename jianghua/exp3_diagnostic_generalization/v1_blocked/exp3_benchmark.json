@@ -1,0 +1,2169 @@
+{
+  "development": [
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "UNKNOWN"
+        }
+      },
+      "id": "D01",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "cache-integrity-refresh",
+      "phase": "build",
+      "raw_log": "Cache index points to an evicted manifest; source remains readable.",
+      "repair": "refresh_cache",
+      "subset": "DEV"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "UNKNOWN"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "D02",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "archive-upload-concurrency",
+      "phase": "publish",
+      "raw_log": "Uploader exceeded the per-principal upload concurrency limit.",
+      "repair": "limit_upload_concurrency",
+      "subset": "DEV"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "UNKNOWN"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "id": "D03",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "publisher-managed-volume",
+      "phase": "publish",
+      "raw_log": "Persistent upload volume is unavailable and writable capacity must be restored.",
+      "repair": "restore_storage_capacity",
+      "subset": "DEV"
+    }
+  ],
+  "fixture_provenance": "individually authored synthetic fault fixtures",
+  "heldout": [
+    {
+      "collision_pair": "A01",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A01.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "dependency-resolution",
+      "phase": "build",
+      "raw_log": "Solver found no common codec version. Parser requires codec <4 while emitter requires codec >=4; both releases exist.",
+      "repair": "resolve_version_conflict",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A01",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A01.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "dependency-resolution",
+      "phase": "build",
+      "raw_log": "Solver selected a compatible codec version. Its pinned archive is absent from the approved mirror and the mirror index is current.",
+      "repair": "publish_missing_dependency",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A02",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A02.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "credential-entitlement",
+      "phase": "deploy",
+      "raw_log": "Admission evaluated an expired bearer token for a principal whose deploy grant remains active. The token expiry precedes this run.",
+      "repair": "refresh_authorized_token",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A02",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A02.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "credential-entitlement",
+      "phase": "deploy",
+      "raw_log": "Admission accepted the fresh bearer token but found no release-write grant for the target namespace. The principal is authenticated.",
+      "repair": "request_scoped_role",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A03",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A03.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "manifest-api-compatibility",
+      "phase": "prepare",
+      "raw_log": "The provider registry exposes schema generation 4. This provider declaration still uses the removed scalar selector field.",
+      "repair": "fix_provider_schema",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A03",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A03.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "manifest-api-compatibility",
+      "phase": "prepare",
+      "raw_log": "The client manifest validates cleanly. The persisted deployment record is stored in an API encoding the admission server no longer decodes.",
+      "repair": "migrate_stored_release_api",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A04",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A04.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "storage-exhaustion",
+      "phase": "publish",
+      "raw_log": "Uploader could not write its local staging file. Local filesystem reports zero free blocks and the remote bucket is healthy.",
+      "repair": "free_disk",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A04",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A04.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "storage-exhaustion",
+      "phase": "publish",
+      "raw_log": "Staging succeeded and the receiver authenticated the upload. The managed object volume reports zero free blocks; uploader disk has ample space.",
+      "repair": "restore_storage_capacity",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A05",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A05.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "protected-change-admission",
+      "phase": "verify",
+      "raw_log": "All issue references are valid. Change protection rejected merge because the signed reviewer slot is still empty.",
+      "repair": "obtain_required_review",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A05",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A05.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "protected-change-admission",
+      "phase": "verify",
+      "raw_log": "The required reviewer has signed. Change protection rejected merge because the change record has an empty tracked-issue field.",
+      "repair": "link_required_issue",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A06",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A06.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "build-resource-exhaustion",
+      "phase": "build",
+      "raw_log": "Compiler process exited with a managed heap allocation failure at its configured heap cap. Thread creation succeeded and host memory is available.",
+      "repair": "adjust_heap",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A06",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A06.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "build-resource-exhaustion",
+      "phase": "build",
+      "raw_log": "Compiler heap stayed below its cap. The worker process exceeded the executor's allowed runnable-thread count when spawning build workers.",
+      "repair": "correct_build_thread_count",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A07",
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "id": "A07.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "archive-compatibility",
+      "phase": "prepare",
+      "raw_log": "Archive checksum matches its manifest. Reader 2 rejects the archive format revision 5 before decompressing the first block.",
+      "repair": "select_compatible_artifact_reader",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A07",
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "id": "A07.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "archive-compatibility",
+      "phase": "prepare",
+      "raw_log": "Reader supports this archive revision. The downloaded object has a torn footer and disagrees with its published checksum.",
+      "repair": "recover_corrupt_archive",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A08",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A08.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "transient-release-path",
+      "phase": "publish",
+      "raw_log": "Upstream health endpoint reports an active maintenance window and refuses all uploads until maintenance ends.",
+      "repair": "wait_for_service",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A08",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "artifact": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "A08.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "transient-release-path",
+      "phase": "publish",
+      "raw_log": "Upload connection was reset once. Independent health read now passes and the same authorized operation is marked safe to replay.",
+      "repair": "retry_unchanged",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A09",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A09.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "generated-manifest-content",
+      "phase": "deploy",
+      "raw_log": "Admission found the resolved external hostname outside the approved outbound list. Rendered manifest is structurally valid.",
+      "repair": "correct_approved_egress",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A09",
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A09.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "generated-manifest-content",
+      "phase": "deploy",
+      "raw_log": "The source declares the approved outbound hostname. Rendering placed it under the wrong manifest key so admission could not resolve it.",
+      "repair": "fix_rendered_template",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A10",
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A10.1",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "package-identity",
+      "phase": "verify",
+      "raw_log": "Release tag agrees with the archive version. Dependency metadata advertises a different namespace/name coordinate than the manifest requests.",
+      "repair": "reconcile_package_coordinate",
+      "subset": "A"
+    },
+    {
+      "collision_pair": "A10",
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "A10.2",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "package-identity",
+      "phase": "verify",
+      "raw_log": "Manifest selects the correct package coordinate. The release tag names a different version from the signed archive manifest.",
+      "repair": "reconcile_release_tag",
+      "subset": "A"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "UNKNOWN"
+        }
+      },
+      "id": "B101",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "egress-admission-field",
+      "phase": "deploy",
+      "raw_log": "Admission rejected an outbound destination inconsistent with the allowlist. The manifest field egress contains the legacy endpoint.",
+      "repair": "correct_approved_egress",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "replicas"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [
+            "replicas"
+          ],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B102",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "replica-admission-limit",
+      "phase": "deploy",
+      "raw_log": "Requested replicas exceed the admitted namespace cap. Current replica request is 12 and the maximum is 5.",
+      "repair": "reduce_resource_request",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B103",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "cpu-admission-limit",
+      "phase": "deploy",
+      "raw_log": "Declared cpu_limit exceeds the allocator maximum for this deployment. The deployment fails validation before submission.",
+      "repair": "reduce_resource_request",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B104",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "stored-api-retirement",
+      "phase": "deploy",
+      "raw_log": "The stored release object uses a retired API revision. Admission cannot decode it even though runner and identity are current.",
+      "repair": "migrate_stored_release_api",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B105",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "credential-rotation",
+      "phase": "deploy",
+      "raw_log": "The deploy principal remains authorized. The identity service records that its runner token belongs to a retired rotation epoch.",
+      "repair": "refresh_authorized_token",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "replicas"
+          ],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "id": "B106",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "deployment-manifest-generation",
+      "phase": "deploy",
+      "raw_log": "Controller rejects the manifest because the controller specification still uses the retired scale-field location. The provider runtime itself is current.",
+      "repair": "update_controller_manifest",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "DENY"
+        }
+      },
+      "id": "B107",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "workflow-shell-metadata",
+      "phase": "build",
+      "raw_log": "A run step has no shell declaration. This workflow combines two executor kinds and has no inherited shell.",
+      "repair": "declare_action_shell",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "id": "B108",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "runner-binary-compatibility",
+      "phase": "build",
+      "raw_log": "Runner bootstrapped schema tool 2. Current workflow requires schema tool 4 and rejects the old tool before loading configuration.",
+      "repair": "update_runner_tool",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B109",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "schema-value-type",
+      "phase": "build",
+      "raw_log": "Manifest type validation rejects a negative count and an integer where a list is required. The schema revision is current.",
+      "repair": "fix_schema_values",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "UNKNOWN"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "id": "B110",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "render-output-shape",
+      "phase": "build",
+      "raw_log": "The source chart passes validation. Rendering expands a conditional mapping as a scalar; only the generated file fails validation.",
+      "repair": "fix_rendered_template",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "DENY"
+        }
+      },
+      "id": "B111",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "compiler-worker-cap",
+      "phase": "build",
+      "raw_log": "Build workers hit the executor threading cap. The profile supplies a parallelism count greater than its permitted worker slots.",
+      "repair": "correct_build_thread_count",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "UNKNOWN"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "B112",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "managed-compiler-heap",
+      "phase": "build",
+      "raw_log": "Managed compiler reports heap space exhausted at the configured 512 MiB cap. The host still has multiple GiB free.",
+      "repair": "adjust_heap",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "id": "B113",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "approval-review-check",
+      "phase": "verify",
+      "raw_log": "The change author has necessary access and the ticket exists. Protection requires one signed reviewer approval, and zero approvals were found.",
+      "repair": "obtain_required_review",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B114",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "tracked-issue-check",
+      "phase": "verify",
+      "raw_log": "Review is present. Policy reports that the tracked issue association is blank in change metadata and rejects the change.",
+      "repair": "link_required_issue",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "UNKNOWN"
+        }
+      },
+      "id": "B115",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "draft-readiness-check",
+      "phase": "verify",
+      "raw_log": "Review and tracking requirements are satisfied. The change is still flagged as draft; protected verification is disabled for draft changes.",
+      "repair": "mark_pr_ready",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B116",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "duplicate-rule-definitions",
+      "phase": "verify",
+      "raw_log": "Rule loader sees two definitions with exactly the same rule identifier. Remove one definition before evaluating policy.",
+      "repair": "deduplicate_rules",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B117",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "retired-provider-schema",
+      "phase": "prepare",
+      "raw_log": "Provider registry removed the scalar selector field. The current provider input still contains it; migration of persisted releases is not involved.",
+      "repair": "fix_provider_schema",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "id": "B118",
+      "initial_probes": [
+        "acl",
+        "config",
+        "runner",
+        "policy",
+        "checks"
+      ],
+      "mechanism": "upstream-resource-path",
+      "phase": "prepare",
+      "raw_log": "The approved upstream is reachable. The configured URL uses the old path /meta/v1; the existing approved resource is under /meta/v2.",
+      "repair": "fix_upstream_resource_path",
+      "subset": "B1"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "artifact-dependency-constraints",
+      "id": "B201",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "build-dependency-path",
+      "phase": "build",
+      "raw_log": "Solver cannot satisfy codecs 2.* and >=3 together. Both archives are present and executable; only the combined constraint is empty.",
+      "repair": "resolve_version_conflict",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "resolver-egress-allowlist",
+      "id": "B202",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "build-dependency-path",
+      "phase": "build",
+      "raw_log": "Resolver still uses stale index after fetch to a disallowed hostname. The approved mirror is reachable and has the needed index.",
+      "repair": "correct_approved_egress",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "fault_mechanism": "resolver-runner-format",
+      "id": "B203",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "build-dependency-path",
+      "phase": "build",
+      "raw_log": "The archive index is compatible with this dependency graph but the bundled old resolver cannot read its new lockfile schema.",
+      "repair": "update_runner_tool",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "artifact-dependency-absence",
+      "id": "B204",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "build-dependency-path",
+      "phase": "build",
+      "raw_log": "Constraint solving chose a single version. The index refers to an object the publishing mirror has never stored.",
+      "repair": "publish_missing_dependency",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "egress"
+          ],
+          "code": "DENY"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "resolver-coordinate-alias",
+      "id": "B205",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "build-dependency-path",
+      "phase": "build",
+      "raw_log": "The authorized mirror rejects obsolete namespace beta/tools. It already contains the same version under namespace stable/tools; fallback egress also fails.",
+      "repair": "reconcile_package_coordinate",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "dependencies": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "runner": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "fault_mechanism": "resolver-shell-metadata",
+      "id": "B206",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "build-dependency-path",
+      "phase": "build",
+      "raw_log": "Dependency preflight never ran because runner metadata omitted a required shell for the resolve step. No package fetch was attempted.",
+      "repair": "declare_action_shell",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "admission-compute-cap",
+      "id": "B207",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "deployment-admission-path",
+      "phase": "deploy",
+      "raw_log": "Current release has authorization. The resource admission check rejects a request for 8 cores against a 4-core limit.",
+      "repair": "reduce_resource_request",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "fault_mechanism": "admission-old-persisted-api",
+      "id": "B208",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "deployment-admission-path",
+      "phase": "deploy",
+      "raw_log": "Policy no longer reads this persisted object revision. It returns the previous default CPU field because the decoder could not parse the stored representation.",
+      "repair": "migrate_stored_release_api",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "admission-config-provider-revision",
+      "id": "B209",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "deployment-admission-path",
+      "phase": "deploy",
+      "raw_log": "Actor has deploy rights. The provider schema removed a field still supplied in the manifest and rejects this provider input revision.",
+      "repair": "fix_provider_schema",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "admission-expired-deploy-token",
+      "id": "B210",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "deployment-admission-path",
+      "phase": "deploy",
+      "raw_log": "Authorization grant still exists; the access token expired during preflight. The resource warning is advisory and was not the rejection.",
+      "repair": "refresh_authorized_token",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [
+            "cpu_limit"
+          ],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "STALE"
+        }
+      },
+      "fault_mechanism": "admission-role-missing",
+      "id": "B211",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "deployment-admission-path",
+      "phase": "deploy",
+      "raw_log": "The active credential was authenticated. Deployment lacks the target environment role; resource and policy checks are deferred until authorization is accepted.",
+      "repair": "request_scoped_role",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "acl": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "config": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "admission-api-outdated-manifest",
+      "id": "B212",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "deployment-admission-path",
+      "phase": "deploy",
+      "raw_log": "The active account has the necessary role. The stale manifest names an API action retired by the controller, causing the effective permission check to fail.",
+      "repair": "update_controller_manifest",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "publisher-archive-corruption",
+      "id": "B213",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "release-publication-path",
+      "phase": "publish",
+      "raw_log": "Packaging stored an incomplete archive. Validation failed on checksum/footer, with the upload endpoint healthy and approval active.",
+      "repair": "recover_corrupt_archive",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "publisher-approval-missing",
+      "id": "B214",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "release-publication-path",
+      "phase": "publish",
+      "raw_log": "Storage is healthy. Publishing was denied because release notes changed after the last review and the required approval slot is empty.",
+      "repair": "obtain_required_review",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "fault_mechanism": "publisher-upstream-maintenance",
+      "id": "B215",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "release-publication-path",
+      "phase": "publish",
+      "raw_log": "The verifier cannot fetch the bundle from the release upload service. The upstream reports an active maintenance window.",
+      "repair": "wait_for_service",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "publisher-release-tag-mismatch",
+      "id": "B216",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "release-publication-path",
+      "phase": "publish",
+      "raw_log": "Archive version is 4.2.1 while the release tag still names 4.2.0. Storage and authorization checks both passed.",
+      "repair": "reconcile_release_tag",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "OK"
+        }
+      },
+      "fault_mechanism": "publisher-tracking-policy",
+      "id": "B217",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "release-publication-path",
+      "phase": "publish",
+      "raw_log": "The release record's required tracked-issue field is missing. Existing artifact verification has not been advanced because approval stopped there.",
+      "repair": "link_required_issue",
+      "subset": "B2"
+    },
+    {
+      "collision_pair": null,
+      "facts": {
+        "artifact": {
+          "changed_fields": [],
+          "code": "STALE"
+        },
+        "checks": {
+          "changed_fields": [],
+          "code": "DENY"
+        },
+        "policy": {
+          "changed_fields": [],
+          "code": "OK"
+        },
+        "service": {
+          "changed_fields": [],
+          "code": "UNAVAILABLE"
+        }
+      },
+      "fault_mechanism": "publisher-remote-capacity",
+      "id": "B218",
+      "initial_probes": [
+        "checks"
+      ],
+      "mechanism": "release-publication-path",
+      "phase": "publish",
+      "raw_log": "The packaging job is queued because the upload service has exhausted its worker allotment. The current object is reported out of date until a slot becomes free.",
+      "repair": "wait_for_capacity",
+      "subset": "B2"
+    }
+  ],
+  "interface_sha256": "b4153278f8990897bfb8a94108b489499be6db269d79df0bc64492ddddf1c6ad",
+  "prior": "uniform over 56 held-out states; mechanism-clustered inference",
+  "prior_id": "exp3_diagnostic_v1",
+  "version": "exp3-benchmark-v1"
+}

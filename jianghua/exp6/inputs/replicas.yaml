@@ -1,0 +1,45 @@
+{
+  "apiVersion": "kyverno.io/v1",
+  "kind": "ClusterPolicy",
+  "metadata": {
+    "annotations": {
+      "pod-policies.kyverno.io/autogen-controllers": "none"
+    },
+    "name": "max-replicas"
+  },
+  "spec": {
+    "background": false,
+    "rules": [
+      {
+        "match": {
+          "any": [
+            {
+              "resources": {
+                "kinds": [
+                  "Deployment"
+                ]
+              }
+            }
+          ]
+        },
+        "name": "max-replicas",
+        "validate": {
+          "deny": {
+            "conditions": {
+              "any": [
+                {
+                  "key": "{{ request.object.spec.replicas }}",
+                  "operator": "GreaterThan",
+                  "value": 3
+                }
+              ]
+            }
+          },
+          "failureAction": "Enforce",
+          "message": "Baseline limit is 3 replicas"
+        }
+      }
+    ],
+    "validationFailureAction": "Enforce"
+  }
+}

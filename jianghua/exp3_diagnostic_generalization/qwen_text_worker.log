@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/exp3_qwen_worker.py", line 8, in <module>
+    from .exp3_models import MAX_TOKENS, wire_hash
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/exp3_models.py", line 13, in <module>
+    from .stage4_deepseek import DeepSeekModel, KEY_FILE, MODEL, SNAPSHOTS, TOKEN_FIELDS, URL
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/stage4_deepseek.py", line 10, in <module>
+    from .stage4_gemini import ROOT, SYSTEM, provider_label, run
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/stage4_gemini.py", line 17, in <module>
+    from .stage4_paired_eval import (
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/stage4_paired_eval.py", line 12, in <module>
+    from .stage3_workload import STORAGE as STAGE3_STORAGE, corpus_manifest
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/stage3_workload.py", line 14, in <module>
+    from ..tcb.stage3_release import DuelController, artifact_contents, artifact_manifest
+  File "/home/xinze/csr_spec/csr_spec_exp/tcb/stage3_release.py", line 10, in <module>
+    from jsonschema import Draft202012Validator
+ModuleNotFoundError: No module named 'jsonschema'
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.29s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.24s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.23s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.18s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.20s/it]

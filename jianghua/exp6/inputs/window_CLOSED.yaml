@@ -1,0 +1,24 @@
+{
+  "apiVersion": "cli.kyverno.io/v1alpha1",
+  "kind": "Values",
+  "metadata": {
+    "name": "values"
+  },
+  "policies": [
+    {
+      "name": "release-window",
+      "rules": [
+        {
+          "name": "release-window",
+          "values": {
+            "window": {
+              "data": {
+                "status": "CLOSED"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

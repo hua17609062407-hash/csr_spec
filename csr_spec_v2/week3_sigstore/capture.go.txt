@@ -1,0 +1,137 @@
+func csrEmit(t *testing.T, source, mode, native string, detail any, images []map[string]any) {
+    out, err := json.Marshal(map[string]any{
+        "test": t.Name(), "source":source, "variant":mode, "native":native,
+        "native_reason":detail, "images":images,
+    })
+    if err != nil { t.Fatal(err) }
+    fmt.Println("CSR_SIGSTORE_CAPTURE " + string(out))
+}
+
+func csrNames(cip webhookcip.ClusterImagePolicy) []string {
+    result := []string{}
+    for _, a := range cip.Authorities { result = append(result, a.Name) }
+    return result
+}
+
+func csrImage(ctx context.Context, image, ns, kind string, labels map[string]string,
+        configured *config.ImagePolicyConfig) map[string]any {
+    value := map[string]any{"image":image, "reference_valid":true, "matching_error":false,
+        "no_match_mode":policycontrollerconfig.FromContextOrDefaults(ctx).NoMatchPolicy,
+        "groups":map[string]any{}, "configured":map[string]any{}}
+    if refOrFieldError(image, "containers", 0) != nil {
+        value["reference_valid"] = false
+        return value
+    }
+    if configured == nil {
+        value["no_match_mode"] = "allow"
+        return value
+    }
+    ref, err := parseReference(ctx, image)
+    if err != nil {
+        value["reference_valid"] = false
+        return value
+    }
+    for id, cip := range configured.Policies {
+        value["configured"].(map[string]any)[id] = map[string]any{"patterns":cip.Images, "resource_selectors":cip.Match}
+    }
+    matches, err := configured.GetMatchingPolicies(ref.Name(), kind, "v1", labels)
+    if err != nil {
+        value["matching_error"] = true
+        return value
+    }
+    for id, cip := range matches {
+        value["groups"].(map[string]any)[id] = csrGroup(ctx, ns, ref, cip)
+    }
+    return value
+}
+
+func csrGroup(ctx context.Context, ns string, ref name.Reference, cip webhookcip.ClusterImagePolicy) map[string]any {
+    kc, _ := k8schain.NewNoClient(ctx)
+    sub := map[string]any{}
+    for i, authority := range cip.Authorities {
+        single := cip
+        single.Policy = nil
+        single.Authorities = []webhookcip.Authority{authority}
+        result, errors := ValidatePolicy(ToContext(ctx, &NoCache{}), ns, ref, single, kc)
+        evidence := []string{}
+        for _, e := range errors { evidence = append(evidence, e.Error()) }
+        kind := "signature"
+        if authority.Static != nil { kind = "static" }
+        if authority.Keyless != nil { kind = "keyless" }
+        if len(authority.Attestations) > 0 { kind += "_attestation" }
+        sub[fmt.Sprint(i)] = map[string]any{"name":authority.Name, "kind":kind,
+            "verified":result != nil && len(result.AuthorityMatches) > 0, "reasons":evidence}
+    }
+    return map[string]any{"mode":cip.Mode, "custom_policy":cip.Policy!=nil, "authority_names":csrNames(cip), "authorities":sub}
+}
+
+func csrPod(t *testing.T, ctx context.Context, ns, kind string, labels map[string]string, p *corev1.PodSpec,
+        got *apis.FieldError, variant string, forced string) {
+    images := []map[string]any{}
+    var configured *config.ImagePolicyConfig
+    if cfg := config.FromContext(ctx); cfg != nil { configured = cfg.ImagePolicyConfig }
+    for _, group := range [][]corev1.Container{p.InitContainers, p.Containers} {
+        for _, c := range group { images = append(images, csrImage(ctx,c.Image,ns,kind,labels,configured)) }
+    }
+    for _, c := range p.EphemeralContainers { images = append(images, csrImage(ctx,c.Image,ns,kind,labels,configured)) }
+    for _, v := range p.Volumes {
+        if v.Image != nil && v.Image.Reference != "" { images=append(images,csrImage(ctx,v.Image.Reference,ns,kind,labels,configured)) }
+    }
+    native := "NATIVE_ALLOW"
+    detail := ""
+    if got != nil {
+        detail = got.Error()
+        if got.Filter(apis.ErrorLevel) != nil { native = "NATIVE_DENY" }
+    }
+    if forced != "" { native = forced }
+    csrEmit(t, "upstream", variant, native, detail, images)
+}
+
+func csrPolicy(t *testing.T, ctx context.Context, ref name.Reference, cip webhookcip.ClusterImagePolicy,
+    got *PolicyResult, gotErrs []error, source, variant string) {
+    native := "NATIVE_DENY"
+    if got != nil { native = "NATIVE_ALLOW" }
+    reasons := []string{}
+    for _, e := range gotErrs { reasons=append(reasons,e.Error()) }
+    if source == "integration" && got==nil { native="NATIVE_UNDETERMINED" }
+    group := csrGroup(ctx,system.Namespace(),ref,cip)
+    if source == "integration" && got==nil {
+        group = map[string]any{"mode":cip.Mode,"custom_policy":cip.Policy!=nil,"authority_names":csrNames(cip),"authorities":map[string]any{}}
+    }
+    csrEmit(t,source,variant,native,reasons,[]map[string]any{{
+        "image":ref.Name(),"reference_valid":true,"matching_error":false,"no_match_mode":"deny",
+        "groups":map[string]any{"single-policy":group},"configured":map[string]any{},
+    }})
+}
+
+func TestCSRNestedAuthorities(t *testing.T) {
+    ref := name.MustParseReference("gcr.io/demo/release@sha256:be5d77c62dbe7fedfb0a4e5ec2f91078080800ab1f18358e5f31fcc8faa023c4")
+    for _, spec := range []struct{name, second, mode, pattern string}{
+        {"both_policies_match","pass","enforce","gcr.io/demo/*"},
+        {"same_image_second_policy_fails","fail","enforce","gcr.io/demo/*"},
+        {"same_image_nonmatching_policy","fail","enforce","gcr.io/other/*"},
+        {"same_image_warning_policy","fail","warn","gcr.io/demo/*"},
+    } {
+        t.Run(spec.name,func(t *testing.T) {
+            ctx := context.Background()
+            auth := func(id, action string) webhookcip.Authority {
+                return webhookcip.Authority{Name:id,Static:&webhookcip.StaticRef{Action:action}}
+            }
+            pols:= &config.ImagePolicyConfig{Policies:map[string]webhookcip.ClusterImagePolicy{
+                "policy-1":{Mode:"enforce",Images:[]v1alpha1.ImagePattern{{Glob:"gcr.io/demo/*"}},Authorities:[]webhookcip.Authority{auth("auth1","fail"),auth("auth2","pass")}},
+                "policy-2":{Mode:spec.mode,Images:[]v1alpha1.ImagePattern{{Glob:spec.pattern}},Authorities:[]webhookcip.Authority{auth("auth3",spec.second)}},
+            }}
+            ctx = config.ToContext(ctx,&config.Config{ImagePolicyConfig:pols})
+            kc,err:=k8schain.NewNoClient(ctx)
+            if err!=nil {t.Fatal(err)}
+            got:=(&Validator{}).validateContainerImage(ctx,ref.Name(),"default","containers",0,"Pod","v1",map[string]string{},kc)
+            native:="NATIVE_ALLOW"
+            reason:=""
+            if got!=nil {
+                reason=got.Error()
+                if got.Filter(apis.ErrorLevel)!=nil {native="NATIVE_DENY"}
+            }
+            csrEmit(t,"supplement",spec.mode,native,reason,[]map[string]any{csrImage(ctx,ref.Name(),"default","Pod",map[string]string{},pols)})
+        })
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "contract_id": "evolution",
+  "schema_version": "csr-spec-v2",
+  "grant_key_template": null,
+  "state_keys": {
+    "configuration": {
+      "etcd_key": "/change/configuration",
+      "observability": "etcd_native_linearizable"
+    }
+  },
+  "predicates": {
+    "exact": {
+      "kind": "runtime_predicate",
+      "state_ref": "configuration",
+      "expr": "value == 3"
+    }
+  },
+  "justification": {
+    "ref": "exact"
+  },
+  "consumption": {
+    "mode": "multi_use"
+  },
+  "idempotency": {
+    "mode": "unspecified"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "K01": {
+    "bindings": {"artifact digest": {"rule": "R2", "class": "CONTENT_IDENTITY", "keys": ["/artifact/app"]},
+                 "signature authority": {"rule": "R1", "class": "ISSUANCE_PINNED_REVISION", "keys": ["/policy/ver"]}},
+    "rationale": "The signed OCI digest is content identity. The public key is the security policy under which that identity was verified."
+  },
+  "K02": {
+    "bindings": {"public key in verifyImages": {"rule": "R1", "class": "ISSUANCE_PINNED_REVISION", "keys": ["/policy/ver"]}},
+    "rationale": "A different signing authority changes the approval basis even though the requested OCI digest is identical."
+  },
+  "K03": {
+    "bindings": {"replicas and namespace": {"rule": "R4", "class": "SCOPED_ENVELOPE", "keys": ["/config/demo", "/acl/staging"]},
+                 "exception definition": {"rule": "R1", "class": "ISSUANCE_PINNED_REVISION", "keys": ["/policy/ver"]}},
+    "rationale": "An unchanged PolicyException explicitly permits the targeted namespace and replicas <= 5. Replica count is a live scoped check. Namespace is also part of the grant target."
+  },
+  "K04": {
+    "bindings": {"replicas and namespace": {"rule": "R4", "class": "SCOPED_ENVELOPE", "keys": ["/config/demo", "/acl/staging", "/acl/prod"]}},
+    "rationale": "For the matched baseline policy, eight replicas in staging exceed the envelope; a prod deployment is outside the targeted namespace. Neither can claim this exception."
+  },
+  "K05": {
+    "bindings": {"window ConfigMap status": {"rule": "R3", "class": "EXECUTION_TIME_PREDICATE", "keys": ["/calendar/window"]},
+                 "rule definition": {"rule": "R1", "class": "ISSUANCE_PINNED_REVISION", "keys": ["/policy/ver"]}},
+    "rationale": "A transient closed state blocks execution while the policy and candidate stay fixed. The live context has its own revision-locked key."
+  },
+  "K06": {
+    "bindings": {"consumption and retry contract": {"rule": "R6", "class": "AMBIGUOUS", "keys": []}},
+    "rationale": "No upstream rule specifies a durable grant ID, consumption on independent admissions, or same-ID canonical-body receipts. R5 cannot be assigned; do not issue or consume a grant for this clause."
+  },
+  "K01_race": {
+    "bindings": {"artifact digest": {"rule": "R2", "class": "CONTENT_IDENTITY", "keys": ["/artifact/app"]}},
+    "rationale": "The already evaluated digest is still protected by Txn.If at the sampled revision, including after restoration."
+  },
+  "K05_race": {
+    "bindings": {"window ConfigMap status": {"rule": "R3", "class": "EXECUTION_TIME_PREDICATE", "keys": ["/calendar/window"]}},
+    "rationale": "The sampled OPEN state is protected by Txn.If. A subsequent CLOSED state must invalidate that snapshot."
+  }
+}

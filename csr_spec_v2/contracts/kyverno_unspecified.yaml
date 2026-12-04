@@ -1,0 +1,15 @@
+contract_id: kyverno_unspecified
+schema_version: csr-spec-v2
+state_keys: {}
+predicates:
+  local_evaluation:
+    kind: runtime_predicate
+    expr: 'true'
+justification:
+  all_of:
+  - ref: local_evaluation
+consumption:
+  mode: unspecified
+idempotency:
+  mode: unspecified
+grant_key_template: null

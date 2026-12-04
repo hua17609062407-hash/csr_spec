@@ -1,0 +1,22 @@
+DeepSeek connectivity 1/10 HTTP 200
+DeepSeek connectivity 2/10 HTTP 200
+DeepSeek connectivity 3/10 HTTP 200
+DeepSeek connectivity 4/10 HTTP 200
+DeepSeek connectivity 5/10 HTTP 200
+DeepSeek connectivity 6/10 HTTP 200
+DeepSeek connectivity 7/10 HTTP 200
+DeepSeek connectivity 8/10 HTTP 200
+DeepSeek connectivity 9/10 HTTP 200
+DeepSeek connectivity 10/10 HTTP 200
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/exp3_live.py", line 188, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/exp3_live.py", line 182, in main
+    summary = run(options.output, options.gpu)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xinze/csr_spec/csr_spec_exp/experiments/exp3_live.py", line 170, in run
+    from .exp3_live_report import summarize_live, render
+ModuleNotFoundError: No module named 'csr_spec_exp.experiments.exp3_live_report'

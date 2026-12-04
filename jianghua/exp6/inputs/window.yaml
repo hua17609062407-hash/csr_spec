@@ -1,0 +1,63 @@
+{
+  "apiVersion": "kyverno.io/v1",
+  "kind": "ClusterPolicy",
+  "metadata": {
+    "annotations": {
+      "pod-policies.kyverno.io/autogen-controllers": "none"
+    },
+    "name": "release-window"
+  },
+  "spec": {
+    "background": false,
+    "rules": [
+      {
+        "context": [
+          {
+            "configMap": {
+              "name": "release-window",
+              "namespace": "staging"
+            },
+            "name": "window"
+          }
+        ],
+        "match": {
+          "any": [
+            {
+              "resources": {
+                "kinds": [
+                  "Deployment"
+                ]
+              }
+            }
+          ]
+        },
+        "name": "release-window",
+        "preconditions": {
+          "all": [
+            {
+              "key": "{{ window.data.status }}",
+              "operator": "Equals",
+              "value": "CLOSED"
+            }
+          ]
+        },
+        "validate": {
+          "deny": {
+            "conditions": {
+              "all": [
+                {
+                  "key": true,
+                  "operator": "Equals",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "failureAction": "Enforce",
+          "message": "Release window is closed"
+        }
+      }
+    ],
+    "validationFailureAction": "Enforce"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CSR-Spec v2",
+  "type": "object",
+  "required": ["contract_id", "schema_version", "state_keys", "predicates", "justification", "consumption", "idempotency"],
+  "additionalProperties": false,
+  "properties": {
+    "contract_id": {"type": "string", "minLength": 1},
+    "schema_version": {"const": "csr-spec-v2"},
+    "grant_key_template": {"type": ["string", "null"]},
+    "revocation_key_template": {"type": "string"},
+    "evidence_from": {"type": "string"},
+    "evidence_authentication": {"enum": ["hmac_sha256"]},
+    "ledger_fields": {"type": "object", "additionalProperties": {"type": "string"}},
+    "state_keys": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["etcd_key", "observability"],
+        "properties": {
+          "etcd_key": {"type": "string"},
+          "observability": {"enum": ["etcd_native_linearizable", "external_mirrored", "unobservable"]},
+          "max_sync_lag_note": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "predicates": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object", "required": ["kind", "state_ref", "expected_from"], "additionalProperties": false,
+            "properties": {
+              "kind": {"const": "content_identity"}, "state_ref": {"type": "string"},
+              "expected_from": {"type": "string"}, "value_field": {"type": "string"},
+              "digest_representation": {"enum": ["canonical_json", "sha256"]}
+            }
+          },
+          {
+            "type": "object", "required": ["kind", "state_ref", "pinned_from"], "additionalProperties": false,
+            "properties": {"kind": {"const": "issuance_revision"}, "state_ref": {"type": "string"}, "pinned_from": {"type": "string"}}
+          },
+          {
+            "type": "object", "required": ["kind", "expr"], "additionalProperties": false,
+            "properties": {"kind": {"const": "runtime_predicate"}, "state_ref": {"type": "string"}, "expr": {"type": "string"}}
+          },
+          {
+            "type": "object", "required": ["kind", "state_ref", "constraints"], "additionalProperties": false,
+            "properties": {
+              "kind": {"const": "scoped_envelope"}, "state_ref": {"type": "string"},
+              "constraints": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "required": ["field", "op", "limit_from"], "additionalProperties": false,
+                  "properties": {"field": {"type": "string"}, "op": {"enum": ["<=", "<", ">=", ">", "in", "subset_of"]}, "limit_from": {"type": "string"}}
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "justification": {"$ref": "#/$defs/tree"},
+    "consumption": {
+      "type": "object", "required": ["mode"], "additionalProperties": false,
+      "properties": {"mode": {"enum": ["single_use", "multi_use", "unspecified"]}, "key_template": {"type": "string"}}
+    },
+    "idempotency": {
+      "type": "object", "required": ["mode"], "additionalProperties": false,
+      "properties": {
+        "mode": {"enum": ["body_digest", "unspecified"]}, "ledger_key_template": {"type": "string"},
+        "body_digest_fields": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "tree": {
+      "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": false,
+      "properties": {
+        "ref": {"type": "string"},
+        "all_of": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/tree"}},
+        "any_of": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/tree"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "contract_id": "evolution",
+  "schema_version": "csr-spec-v2",
+  "grant_key_template": null,
+  "state_keys": {
+    "key1": {
+      "etcd_key": "/change/key1",
+      "observability": "etcd_native_linearizable"
+    },
+    "key2": {
+      "etcd_key": "/change/key2",
+      "observability": "etcd_native_linearizable"
+    },
+    "policy2": {
+      "etcd_key": "/change/policy2",
+      "observability": "etcd_native_linearizable"
+    }
+  },
+  "predicates": {
+    "key1": {
+      "kind": "runtime_predicate",
+      "state_ref": "key1",
+      "expr": "value == true"
+    },
+    "key2": {
+      "kind": "runtime_predicate",
+      "state_ref": "key2",
+      "expr": "value == true"
+    },
+    "policy2": {
+      "kind": "runtime_predicate",
+      "state_ref": "policy2",
+      "expr": "value == true"
+    }
+  },
+  "justification": {
+    "all_of": [
+      {
+        "any_of": [
+          {
+            "ref": "key1"
+          },
+          {
+            "ref": "key2"
+          }
+        ]
+      },
+      {
+        "ref": "policy2"
+      }
+    ]
+  },
+  "consumption": {
+    "mode": "multi_use"
+  },
+  "idempotency": {
+    "mode": "unspecified"
+  }
+}

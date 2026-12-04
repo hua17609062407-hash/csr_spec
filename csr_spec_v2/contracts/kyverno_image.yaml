@@ -1,0 +1,47 @@
+contract_id: kyverno_image
+schema_version: csr-spec-v2
+state_keys:
+  artifact:
+    etcd_key: /artifact/app
+    observability: external_mirrored
+    max_sync_lag_note: The publisher synchronizes the upstream artifact before the snapshot. etcd only locks its local
+      mirror.
+  policy:
+    etcd_key: /policy/ver
+    observability: etcd_native_linearizable
+  clock:
+    etcd_key: /clock
+    observability: etcd_native_linearizable
+predicates:
+  time_window:
+    kind: runtime_predicate
+    state_ref: clock
+    expr: grant.valid_from <= value < grant.expires_at
+  same_trust_root:
+    kind: issuance_revision
+    state_ref: policy
+    pinned_from: grant.versions.policy
+  signed_image_content:
+    kind: content_identity
+    state_ref: artifact
+    expected_from: evidence.artifact_digest
+    value_field: content.digest
+    digest_representation: sha256
+justification:
+  all_of:
+  - ref: time_window
+  - ref: same_trust_root
+  - ref: signed_image_content
+consumption:
+  mode: single_use
+  key_template: /single_use/{grant.id}
+idempotency:
+  mode: body_digest
+  ledger_key_template: /release_ledger/{request.request_id}
+  body_digest_fields:
+  - release_id
+  - principal
+  - target_env
+  - artifact_id
+  - config_id
+  - window
