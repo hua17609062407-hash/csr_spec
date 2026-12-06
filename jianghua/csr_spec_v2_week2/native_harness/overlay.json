@@ -1,0 +1,6 @@
+{
+  "Replace": {
+    "/data4/xinze/jianghua/csr_spec_v2_week2/kargo/api/v1alpha1/stage_types_test.go": "/data4/xinze/jianghua/csr_spec_v2_week2/native_harness/direct_test.go",
+    "/data4/xinze/jianghua/csr_spec_v2_week2/kargo/pkg/api/stage_test.go": "/data4/xinze/jianghua/csr_spec_v2_week2/native_harness/listing_test.go"
+  }
+}
