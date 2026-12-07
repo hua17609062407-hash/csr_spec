@@ -1,0 +1,1844 @@
+{
+  "description": "Finite key-local version ranks. No deletion, controls are absent or created, same revision retains the same value.",
+  "cases": [
+    {
+      "id": "C1_Rollback_ContentID",
+      "contract": {
+        "contract_id": "C1_Rollback_ContentID",
+        "schema_version": "csr-spec-v2",
+        "state_keys": {
+          "artifact": {
+            "etcd_key": "/artifact/app",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "The publisher synchronizes the upstream artifact before the snapshot. etcd only locks its local mirror."
+          },
+          "policy": {
+            "etcd_key": "/policy/ver",
+            "observability": "etcd_native_linearizable"
+          },
+          "calendar": {
+            "etcd_key": "/calendar/window",
+            "observability": "etcd_native_linearizable"
+          }
+        },
+        "predicates": {
+          "policy_pinned": {
+            "kind": "issuance_revision",
+            "state_ref": "policy",
+            "pinned_from": "grant.versions.policy"
+          },
+          "signed_digest": {
+            "kind": "content_identity",
+            "state_ref": "artifact",
+            "expected_from": "evidence.artifact_digest",
+            "value_field": "content",
+            "digest_representation": "canonical_json"
+          },
+          "calendar_open": {
+            "kind": "runtime_predicate",
+            "state_ref": "calendar",
+            "expr": "value.status == 'OPEN'"
+          }
+        },
+        "justification": {
+          "all_of": [
+            {
+              "ref": "policy_pinned"
+            },
+            {
+              "ref": "signed_digest"
+            },
+            {
+              "ref": "calendar_open"
+            }
+          ]
+        },
+        "consumption": {
+          "mode": "multi_use"
+        },
+        "idempotency": {
+          "mode": "body_digest",
+          "ledger_key_template": "/release_ledger/{request.request_id}",
+          "body_digest_fields": [
+            "object_id",
+            "environment",
+            "actor",
+            "binding"
+          ]
+        }
+      },
+      "request": {
+        "request_id": "r1",
+        "release_id": "release-demo",
+        "principal": "alice",
+        "target_env": "staging",
+        "artifact_id": "app",
+        "config_id": "demo",
+        "window": "open",
+        "object_id": "obj",
+        "actor": "alice",
+        "environment": "staging",
+        "action": {
+          "request_id": "r1",
+          "release_id": "release-demo",
+          "principal": "alice",
+          "target_env": "staging"
+        },
+        "binding": {
+          "digest": "D0"
+        }
+      },
+      "inputs": {
+        "grant_id": "g1",
+        "guarantees": [
+          "consumption",
+          "idempotency"
+        ]
+      },
+      "domain": {
+        "/artifact/app": [
+          {
+            "value": {
+              "content": {
+                "digest": "D0"
+              }
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "content": {
+                "digest": "D1"
+              }
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "content": {
+                "digest": "D0"
+              }
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/policy/ver": [
+          {
+            "value": {
+              "trust": "T0"
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "trust": "T1"
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "trust": "T0"
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/calendar/window": [
+          {
+            "value": {
+              "status": "OPEN"
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "status": "CLOSED"
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "status": "OPEN"
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/approval/g1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "id": "g1",
+              "versions": {
+                "policy": 1
+              },
+              "evidence": {
+                "artifact_digest": "e37ada79c7df064a2319f3453edf6fb6caa0e97cc0bb0a0c5f412728b7fab068"
+              }
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "id": "other",
+              "versions": {
+                "policy": 1
+              },
+              "evidence": {
+                "artifact_digest": "e37ada79c7df064a2319f3453edf6fb6caa0e97cc0bb0a0c5f412728b7fab068"
+              }
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/release_ledger/r1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1",
+                "release_id": "release-demo",
+                "principal": "alice",
+                "target_env": "staging"
+              },
+              "grant": "g1",
+              "req_digest": "b6ebb7c901b6138ec23d59f02fd881e33d104f08c4397ac394fb50ea19185d65"
+            },
+            "modrev": 2,
+            "create_revision": 2
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1",
+                "release_id": "release-demo",
+                "principal": "alice",
+                "target_env": "staging"
+              },
+              "grant": "g1",
+              "req_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "modrev": 3,
+            "create_revision": 3
+          }
+        ],
+        "/revoked/g1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "revoked": true
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ]
+      },
+      "source": [
+        "csr_spec_v2/contracts/gcp.yaml",
+        "Exp4b digest rollback and AWS calendar"
+      ],
+      "strategies": [
+        "Minimal_Witness"
+      ]
+    },
+    {
+      "id": "C2_Scoped_SingleUse",
+      "contract": {
+        "contract_id": "C2_Scoped_SingleUse",
+        "schema_version": "csr-spec-v2",
+        "state_keys": {
+          "config": {
+            "etcd_key": "/config/demo",
+            "observability": "etcd_native_linearizable"
+          },
+          "policy": {
+            "etcd_key": "/policy/ver",
+            "observability": "etcd_native_linearizable"
+          },
+          "clock": {
+            "etcd_key": "/clock",
+            "observability": "etcd_native_linearizable"
+          },
+          "baseline": {
+            "etcd_key": "/admission/base_limit",
+            "observability": "etcd_native_linearizable"
+          },
+          "exception": {
+            "etcd_key": "/admission/exception",
+            "observability": "etcd_native_linearizable"
+          }
+        },
+        "predicates": {
+          "time_window": {
+            "kind": "runtime_predicate",
+            "state_ref": "clock",
+            "expr": "grant.valid_from <= value < grant.expires_at"
+          },
+          "policy_unchanged": {
+            "kind": "issuance_revision",
+            "state_ref": "policy",
+            "pinned_from": "grant.versions.policy"
+          },
+          "base_rule": {
+            "kind": "runtime_predicate",
+            "state_ref": "baseline",
+            "expr": "state.config.replicas <= value.max_replicas"
+          },
+          "exception_current": {
+            "kind": "runtime_predicate",
+            "state_ref": "exception",
+            "expr": "value.enabled == true"
+          },
+          "inside_exception": {
+            "kind": "scoped_envelope",
+            "state_ref": "config",
+            "constraints": [
+              {
+                "field": "replicas",
+                "op": "<=",
+                "limit_from": "grant.limits.max_replicas"
+              },
+              {
+                "field": "namespace",
+                "op": "in",
+                "limit_from": "grant.limits.allowed_namespaces"
+              }
+            ]
+          }
+        },
+        "justification": {
+          "all_of": [
+            {
+              "ref": "time_window"
+            },
+            {
+              "ref": "policy_unchanged"
+            },
+            {
+              "any_of": [
+                {
+                  "ref": "base_rule"
+                },
+                {
+                  "all_of": [
+                    {
+                      "ref": "exception_current"
+                    },
+                    {
+                      "ref": "inside_exception"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "consumption": {
+          "mode": "single_use",
+          "key_template": "/single_use/{grant.id}"
+        },
+        "idempotency": {
+          "mode": "body_digest",
+          "ledger_key_template": "/release_ledger/{request.request_id}",
+          "body_digest_fields": [
+            "release_id",
+            "principal",
+            "target_env",
+            "artifact_id",
+            "config_id",
+            "window"
+          ]
+        }
+      },
+      "request": {
+        "request_id": "r1",
+        "release_id": "release-demo",
+        "principal": "alice",
+        "target_env": "staging",
+        "artifact_id": "app",
+        "config_id": "demo",
+        "window": "open",
+        "object_id": "obj",
+        "actor": "alice",
+        "environment": "staging",
+        "action": {
+          "request_id": "r1",
+          "release_id": "release-demo",
+          "principal": "alice",
+          "target_env": "staging"
+        }
+      },
+      "inputs": {
+        "grant_id": "g1",
+        "guarantees": [
+          "consumption",
+          "idempotency"
+        ]
+      },
+      "domain": {
+        "/config/demo": [
+          {
+            "value": {
+              "namespace": "staging",
+              "replicas": 4
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "namespace": "prod",
+              "replicas": 4
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "namespace": "staging",
+              "replicas": 8
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/policy/ver": [
+          {
+            "value": {
+              "policy": "p0"
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "policy": "p1"
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/clock": [
+          {
+            "value": 20,
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": 50,
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/admission/base_limit": [
+          {
+            "value": {
+              "max_replicas": 3
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "max_replicas": 4
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/admission/exception": [
+          {
+            "value": {
+              "enabled": true
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "enabled": false
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/approval/g1": [
+          {
+            "value": {
+              "id": "g1",
+              "versions": {
+                "policy": 1
+              },
+              "valid_from": 10,
+              "expires_at": 40,
+              "limits": {
+                "max_replicas": 5,
+                "allowed_namespaces": [
+                  "staging"
+                ]
+              }
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "id": "g1",
+              "versions": {
+                "policy": 1
+              },
+              "valid_from": 10,
+              "expires_at": 40,
+              "limits": {
+                "max_replicas": 3,
+                "allowed_namespaces": [
+                  "staging"
+                ]
+              }
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/single_use/g1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "request_id": "previous",
+              "grant": "g1"
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ],
+        "/release_ledger/r1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1",
+                "release_id": "release-demo",
+                "principal": "alice",
+                "target_env": "staging"
+              },
+              "grant": "g1",
+              "req_digest": "997c2d3789880ec7d987e5f7cf14f0bf82361e79a73ad60d7dfbf3fdd533fae5"
+            },
+            "modrev": 2,
+            "create_revision": 2
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1",
+                "release_id": "release-demo",
+                "principal": "alice",
+                "target_env": "staging"
+              },
+              "grant": "g1",
+              "req_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "modrev": 3,
+            "create_revision": 3
+          }
+        ],
+        "/revoked/g1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "revoked": true
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ]
+      },
+      "source": [
+        "csr_spec_v2/contracts/kyverno_scope.yaml"
+      ],
+      "strategies": [
+        "Minimal_Witness"
+      ]
+    },
+    {
+      "id": "C3_Disjunctive_OneOf",
+      "contract": {
+        "contract_id": "C3_Disjunctive_OneOf",
+        "schema_version": "csr-spec-v2",
+        "grant_key_template": null,
+        "state_keys": {
+          "stage": {
+            "etcd_key": "/kargo/stage",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors."
+          },
+          "freight": {
+            "etcd_key": "/kargo/freight",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors."
+          },
+          "approval": {
+            "etcd_key": "/kargo/approved",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors."
+          },
+          "upstream_0": {
+            "etcd_key": "/kargo/upstream/u0",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors."
+          },
+          "upstream_1": {
+            "etcd_key": "/kargo/upstream/u1",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors."
+          }
+        },
+        "predicates": {
+          "stage_definition": {
+            "kind": "runtime_predicate",
+            "expr": "value == request.stage_definition",
+            "state_ref": "stage"
+          },
+          "same_project": {
+            "kind": "runtime_predicate",
+            "expr": "value.present == true and state.freight.present == true and value.namespace == state.freight.namespace",
+            "state_ref": "stage"
+          },
+          "source_0_origin": {
+            "kind": "runtime_predicate",
+            "expr": "value.origin.kind == 'Warehouse' and value.origin.name == 'warehouse'",
+            "state_ref": "freight"
+          },
+          "source_0_approval": {
+            "kind": "runtime_predicate",
+            "expr": "state.stage.name in value.approved_stages",
+            "state_ref": "approval"
+          },
+          "source_0_direct": {
+            "kind": "runtime_predicate",
+            "expr": "false",
+            "state_ref": "stage"
+          },
+          "source_0_verified_0": {
+            "kind": "runtime_predicate",
+            "expr": "'upstream-a' in value.verified_stages",
+            "state_ref": "upstream_0"
+          },
+          "source_0_verified_1": {
+            "kind": "runtime_predicate",
+            "expr": "'upstream-b' in value.verified_stages",
+            "state_ref": "upstream_1"
+          }
+        },
+        "justification": {
+          "all_of": [
+            {
+              "ref": "stage_definition"
+            },
+            {
+              "ref": "same_project"
+            },
+            {
+              "any_of": [
+                {
+                  "all_of": [
+                    {
+                      "ref": "source_0_origin"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "ref": "source_0_approval"
+                        },
+                        {
+                          "ref": "source_0_direct"
+                        },
+                        {
+                          "any_of": [
+                            {
+                              "ref": "source_0_verified_0"
+                            },
+                            {
+                              "ref": "source_0_verified_1"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "consumption": {
+          "mode": "unspecified"
+        },
+        "idempotency": {
+          "mode": "unspecified"
+        }
+      },
+      "request": {
+        "request_id": "r1",
+        "stage_definition": {
+          "present": true,
+          "namespace": "exp",
+          "name": "prod",
+          "requested": [
+            {
+              "origin": {
+                "kind": "Warehouse",
+                "name": "warehouse"
+              },
+              "stages": [
+                "upstream-a",
+                "upstream-b"
+              ],
+              "direct": false,
+              "strategy": "OneOf",
+              "required_soak_ns": 0,
+              "auto_promotion_options": null
+            }
+          ]
+        },
+        "action": {
+          "request_id": "r1",
+          "stage": "prod",
+          "namespace": "exp",
+          "freight_id": "raced-freight"
+        }
+      },
+      "inputs": {
+        "grant_id": "g1",
+        "guarantees": []
+      },
+      "domain": {
+        "/kargo/stage": [
+          {
+            "value": {
+              "present": true,
+              "namespace": "exp",
+              "name": "prod",
+              "requested": [
+                {
+                  "origin": {
+                    "kind": "Warehouse",
+                    "name": "warehouse"
+                  },
+                  "stages": [
+                    "upstream-a",
+                    "upstream-b"
+                  ],
+                  "direct": false,
+                  "strategy": "OneOf",
+                  "required_soak_ns": 0,
+                  "auto_promotion_options": null
+                }
+              ]
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "present": false,
+              "namespace": "exp",
+              "name": "prod",
+              "requested": [
+                {
+                  "origin": {
+                    "kind": "Warehouse",
+                    "name": "warehouse"
+                  },
+                  "stages": [
+                    "upstream-a",
+                    "upstream-b"
+                  ],
+                  "direct": false,
+                  "strategy": "OneOf",
+                  "required_soak_ns": 0,
+                  "auto_promotion_options": null
+                }
+              ]
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/kargo/freight": [
+          {
+            "value": {
+              "present": true,
+              "namespace": "exp",
+              "freight_id": "raced-freight",
+              "origin": {
+                "kind": "Warehouse",
+                "name": "warehouse"
+              }
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "present": false,
+              "namespace": "exp",
+              "freight_id": "raced-freight",
+              "origin": {
+                "kind": "Warehouse",
+                "name": "warehouse"
+              }
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/kargo/approved": [
+          {
+            "value": {
+              "approved_stages": []
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "approved_stages": [
+                "prod"
+              ]
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "approved_stages": []
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/kargo/upstream/u0": [
+          {
+            "value": {
+              "name": "upstream-a",
+              "verified_stages": [
+                "upstream-a"
+              ],
+              "verified_at": null,
+              "longest_completed_ns": 0,
+              "current_since": null
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "name": "upstream-a",
+              "verified_stages": [],
+              "verified_at": null,
+              "longest_completed_ns": 0,
+              "current_since": null
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "name": "upstream-a",
+              "verified_stages": [
+                "upstream-a"
+              ],
+              "verified_at": null,
+              "longest_completed_ns": 0,
+              "current_since": null
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/kargo/upstream/u1": [
+          {
+            "value": {
+              "name": "upstream-b",
+              "verified_stages": [
+                "upstream-b"
+              ],
+              "verified_at": null,
+              "longest_completed_ns": 0,
+              "current_since": null
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "name": "upstream-b",
+              "verified_stages": [],
+              "verified_at": null,
+              "longest_completed_ns": 0,
+              "current_since": null
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "name": "upstream-b",
+              "verified_stages": [
+                "upstream-b"
+              ],
+              "verified_at": null,
+              "longest_completed_ns": 0,
+              "current_since": null
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/release_ledger/r1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1",
+                "stage": "prod",
+                "namespace": "exp",
+                "freight_id": "raced-freight"
+              },
+              "grant": "g1"
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ],
+        "/revoked/g1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "revoked": true
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ]
+      },
+      "source": [
+        "csr_spec_v2/week2_kargo/mapping.py",
+        "Kargo_OneOf_SiblingChurn"
+      ],
+      "strategies": [
+        "Minimal_Witness"
+      ]
+    },
+    {
+      "id": "C4_Shared_Conjunct",
+      "contract": {
+        "contract_id": "C4_Shared_Conjunct",
+        "schema_version": "csr-spec-v2",
+        "grant_key_template": null,
+        "state_keys": {
+          "a": {
+            "etcd_key": "/fixture/a",
+            "observability": "etcd_native_linearizable"
+          },
+          "b": {
+            "etcd_key": "/fixture/b",
+            "observability": "etcd_native_linearizable"
+          },
+          "c": {
+            "etcd_key": "/fixture/c",
+            "observability": "etcd_native_linearizable"
+          },
+          "d": {
+            "etcd_key": "/fixture/d",
+            "observability": "etcd_native_linearizable"
+          }
+        },
+        "predicates": {
+          "a": {
+            "kind": "runtime_predicate",
+            "state_ref": "a",
+            "expr": "value == true"
+          },
+          "b": {
+            "kind": "runtime_predicate",
+            "state_ref": "b",
+            "expr": "value == true"
+          },
+          "c": {
+            "kind": "runtime_predicate",
+            "state_ref": "c",
+            "expr": "value == true"
+          },
+          "d": {
+            "kind": "runtime_predicate",
+            "state_ref": "d",
+            "expr": "value == true"
+          }
+        },
+        "justification": {
+          "all_of": [
+            {
+              "any_of": [
+                {
+                  "ref": "a"
+                },
+                {
+                  "ref": "b"
+                },
+                {
+                  "ref": "c"
+                }
+              ]
+            },
+            {
+              "any_of": [
+                {
+                  "ref": "b"
+                },
+                {
+                  "ref": "d"
+                }
+              ]
+            },
+            {
+              "ref": "b"
+            }
+          ]
+        },
+        "consumption": {
+          "mode": "unspecified"
+        },
+        "idempotency": {
+          "mode": "unspecified"
+        }
+      },
+      "request": {
+        "request_id": "r1",
+        "release_id": "release-demo",
+        "principal": "alice",
+        "target_env": "staging",
+        "artifact_id": "app",
+        "config_id": "demo",
+        "window": "open",
+        "object_id": "obj",
+        "actor": "alice",
+        "environment": "staging",
+        "action": {
+          "request_id": "r1",
+          "release_id": "release-demo",
+          "principal": "alice",
+          "target_env": "staging"
+        }
+      },
+      "inputs": {
+        "grant_id": "g1",
+        "guarantees": []
+      },
+      "domain": {
+        "/fixture/a": [
+          {
+            "value": true,
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": false,
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": true,
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/fixture/b": [
+          {
+            "value": true,
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": false,
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": true,
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/fixture/c": [
+          {
+            "value": true,
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": false,
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": true,
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/fixture/d": [
+          {
+            "value": true,
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": false,
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": true,
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/release_ledger/r1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1",
+                "release_id": "release-demo",
+                "principal": "alice",
+                "target_env": "staging"
+              },
+              "grant": "g1"
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ],
+        "/revoked/g1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "revoked": true
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ]
+      },
+      "source": [
+        "Week 5 Algebra_Shared_Conjunct and Sigstore_Shared_Authority, widened first OR to exercise cap=2"
+      ],
+      "strategies": [
+        "Minimal_Witness",
+        "First_Satisfying",
+        "Bounded_Minimal_cap2"
+      ]
+    },
+    {
+      "id": "C5_Sigstore_Warn",
+      "contract": {
+        "contract_id": "C5_Sigstore_Warn",
+        "schema_version": "csr-spec-v2",
+        "grant_key_template": null,
+        "state_keys": {
+          "i0": {
+            "etcd_key": "/sigstore/i0",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "Native verification and matching facts are mirrored in etcd. The atomic gate covers the observed mirror."
+          },
+          "a_i0_p0_a0": {
+            "etcd_key": "/sigstore/a_i0_p0_a0",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "Native verification and matching facts are mirrored in etcd. The atomic gate covers the observed mirror."
+          },
+          "a_i0_p0_a1": {
+            "etcd_key": "/sigstore/a_i0_p0_a1",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "Native verification and matching facts are mirrored in etcd. The atomic gate covers the observed mirror."
+          },
+          "a_i0_p1_a0": {
+            "etcd_key": "/sigstore/a_i0_p1_a0",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "Native verification and matching facts are mirrored in etcd. The atomic gate covers the observed mirror."
+          },
+          "layout": {
+            "etcd_key": "/sigstore/layout",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "Native verification and matching facts are mirrored in etcd. The atomic gate covers the observed mirror."
+          }
+        },
+        "predicates": {
+          "same_policy_layout": {
+            "kind": "runtime_predicate",
+            "state_ref": "layout",
+            "expr": "value == request.layout"
+          },
+          "i0_reference": {
+            "kind": "runtime_predicate",
+            "state_ref": "i0",
+            "expr": "value.reference_valid == true and value.matching_error == false"
+          },
+          "a_i0_p0_a0_pass": {
+            "kind": "runtime_predicate",
+            "state_ref": "a_i0_p0_a0",
+            "expr": "value.verified == true"
+          },
+          "a_i0_p0_a1_pass": {
+            "kind": "runtime_predicate",
+            "state_ref": "a_i0_p0_a1",
+            "expr": "value.verified == true"
+          },
+          "a_i0_p1_a0_pass": {
+            "kind": "runtime_predicate",
+            "state_ref": "a_i0_p1_a0",
+            "expr": "value.verified == true"
+          },
+          "i0_p1_warning_only": {
+            "kind": "runtime_predicate",
+            "state_ref": "layout",
+            "expr": "true"
+          }
+        },
+        "justification": {
+          "all_of": [
+            {
+              "ref": "same_policy_layout"
+            },
+            {
+              "ref": "i0_reference"
+            },
+            {
+              "any_of": [
+                {
+                  "ref": "a_i0_p0_a0_pass"
+                },
+                {
+                  "ref": "a_i0_p0_a1_pass"
+                }
+              ]
+            },
+            {
+              "any_of": [
+                {
+                  "ref": "a_i0_p1_a0_pass"
+                },
+                {
+                  "ref": "i0_p1_warning_only"
+                }
+              ]
+            }
+          ]
+        },
+        "consumption": {
+          "mode": "unspecified"
+        },
+        "idempotency": {
+          "mode": "unspecified"
+        }
+      },
+      "request": {
+        "request_id": "r1",
+        "action": {
+          "request_id": "r1"
+        },
+        "layout": {
+          "images": [
+            {
+              "alias": "i0",
+              "groups": [
+                {
+                  "alias": "i0_p0",
+                  "mode": "enforce",
+                  "authorities": [
+                    "a_i0_p0_a0",
+                    "a_i0_p0_a1"
+                  ]
+                },
+                {
+                  "alias": "i0_p1",
+                  "mode": "warn",
+                  "authorities": [
+                    "a_i0_p1_a0"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "grant_id": "g1",
+        "guarantees": []
+      },
+      "domain": {
+        "/sigstore/layout": [
+          {
+            "value": {
+              "images": [
+                {
+                  "alias": "i0",
+                  "groups": [
+                    {
+                      "alias": "i0_p0",
+                      "mode": "enforce",
+                      "authorities": [
+                        "a_i0_p0_a0",
+                        "a_i0_p0_a1"
+                      ]
+                    },
+                    {
+                      "alias": "i0_p1",
+                      "mode": "warn",
+                      "authorities": [
+                        "a_i0_p1_a0"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "images": [
+                {
+                  "alias": "i0",
+                  "groups": [
+                    {
+                      "alias": "i0_p0",
+                      "mode": "enforce",
+                      "authorities": [
+                        "a_i0_p0_a0",
+                        "a_i0_p0_a1"
+                      ]
+                    },
+                    {
+                      "alias": "i0_p1",
+                      "mode": "enforce",
+                      "authorities": [
+                        "a_i0_p1_a0"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/sigstore/i0": [
+          {
+            "value": {
+              "reference_valid": true,
+              "matching_error": false,
+              "no_match_mode": "deny"
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "reference_valid": false,
+              "matching_error": false,
+              "no_match_mode": "deny"
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/sigstore/a_i0_p0_a0": [
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth1",
+              "reasons": [
+                "disallowed by static policy: : "
+              ],
+              "verified": true
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth1",
+              "reasons": [
+                "disallowed by static policy: : "
+              ],
+              "verified": false
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth1",
+              "reasons": [
+                "disallowed by static policy: : "
+              ],
+              "verified": true
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/sigstore/a_i0_p0_a1": [
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth2",
+              "reasons": [],
+              "verified": true
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth2",
+              "reasons": [],
+              "verified": false
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth2",
+              "reasons": [],
+              "verified": true
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/sigstore/a_i0_p1_a0": [
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth3",
+              "reasons": [
+                "disallowed by static policy: : "
+              ],
+              "verified": true
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth3",
+              "reasons": [
+                "disallowed by static policy: : "
+              ],
+              "verified": false
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "kind": "static",
+              "name": "auth3",
+              "reasons": [
+                "disallowed by static policy: : "
+              ],
+              "verified": true
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/release_ledger/r1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1"
+              },
+              "grant": "g1"
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ],
+        "/revoked/g1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "revoked": true
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ]
+      },
+      "source": [
+        "jianghua/csr_spec_v2_week3/csr_spec_v2_w3_sigstore_inputs.jsonl#S004",
+        "csr_spec_v2/week3_sigstore/pass1.py"
+      ],
+      "strategies": [
+        "Minimal_Witness",
+        "First_Satisfying",
+        "First_Satisfying_WarnFirst"
+      ]
+    },
+    {
+      "id": "C6_Receipt_Export",
+      "contract": {
+        "contract_id": "C6_Receipt_Export",
+        "schema_version": "csr-spec-v2",
+        "state_keys": {
+          "artifact": {
+            "etcd_key": "/artifact/app",
+            "observability": "external_mirrored",
+            "max_sync_lag_note": "The publisher synchronizes the upstream artifact before the snapshot. etcd only locks its local mirror."
+          },
+          "policy": {
+            "etcd_key": "/policy/ver",
+            "observability": "etcd_native_linearizable"
+          },
+          "receipt": {
+            "etcd_key": "/verification_receipts/{request.request_id}",
+            "observability": "etcd_native_linearizable"
+          },
+          "provenance": {
+            "etcd_key": "/release/provenance",
+            "observability": "etcd_native_linearizable"
+          }
+        },
+        "predicates": {
+          "receipt_success": {
+            "kind": "runtime_predicate",
+            "expr": "evidence.ec_success == true and evidence.ec_exit_code == 0 and evidence.request_id == request.request_id"
+          },
+          "same_artifact": {
+            "kind": "content_identity",
+            "state_ref": "artifact",
+            "expected_from": "evidence.resolved_digest",
+            "value_field": "digest",
+            "digest_representation": "sha256"
+          },
+          "same_policy": {
+            "kind": "runtime_predicate",
+            "state_ref": "policy",
+            "expr": "value.policy_sha256 == evidence.policy_sha256"
+          },
+          "same_public_key": {
+            "kind": "runtime_predicate",
+            "state_ref": "policy",
+            "expr": "value.public_key_sha256 == evidence.public_key_sha256"
+          }
+        },
+        "justification": {
+          "all_of": [
+            {
+              "ref": "receipt_success"
+            },
+            {
+              "ref": "same_artifact"
+            },
+            {
+              "ref": "same_policy"
+            },
+            {
+              "ref": "same_public_key"
+            }
+          ]
+        },
+        "consumption": {
+          "mode": "multi_use"
+        },
+        "idempotency": {
+          "mode": "body_digest",
+          "ledger_key_template": "/release_ledger/{request.request_id}",
+          "body_digest_fields": [
+            "release_id",
+            "principal",
+            "target_env",
+            "artifact_id",
+            "config_id",
+            "window"
+          ]
+        },
+        "grant_key_template": null,
+        "evidence_from": "receipt",
+        "evidence_authentication": "hmac_sha256",
+        "ledger_fields": {
+          "resolved_digest": "evidence.resolved_digest",
+          "immutable_image": "evidence.immutable_image",
+          "raw_ec_json_sha256": "evidence.raw_ec_json_sha256",
+          "policy_sha256": "evidence.policy_sha256",
+          "public_key_sha256": "evidence.public_key_sha256",
+          "provenance_ref": "state.provenance.ref"
+        }
+      },
+      "request": {
+        "request_id": "r1",
+        "release_id": "release-demo",
+        "principal": "alice",
+        "target_env": "staging",
+        "artifact_id": "app",
+        "config_id": "demo",
+        "window": "open",
+        "object_id": "obj",
+        "actor": "alice",
+        "environment": "staging",
+        "action": {
+          "request_id": "r1",
+          "release_id": "release-demo",
+          "principal": "alice",
+          "target_env": "staging"
+        }
+      },
+      "inputs": {
+        "grant_id": "g1",
+        "guarantees": [
+          "consumption",
+          "idempotency"
+        ]
+      },
+      "domain": {
+        "/artifact/app": [
+          {
+            "value": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/policy/ver": [
+          {
+            "value": {
+              "policy_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "public_key_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "policy_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "public_key_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/verification_receipts/r1": [
+          {
+            "value": {
+              "payload": {
+                "policy_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "public_key_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+                "ec_success": true,
+                "ec_exit_code": 0,
+                "request_id": "r1",
+                "resolved_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "immutable_image": "local.invalid/app@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "raw_ec_json_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+              },
+              "hmac_sha256": "66b9c185cde31c248d97b60284853fe739ba134cdde0e6fb7d6fa35f10ae3fff"
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "payload": {
+                "policy_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "public_key_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+                "ec_success": true,
+                "ec_exit_code": 0,
+                "request_id": "r1",
+                "resolved_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "immutable_image": "local.invalid/app@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "raw_ec_json_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+              },
+              "hmac_sha256": "66b9c185cde31c248d97b60284853fe739ba134cdde0e6fb7d6fa35f10ae3fff"
+            },
+            "modrev": 2,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "payload": {
+                "policy_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "public_key_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+                "ec_success": true,
+                "ec_exit_code": 0,
+                "request_id": "r1",
+                "resolved_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "immutable_image": "local.invalid/app@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "raw_ec_json_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+              },
+              "hmac_sha256": "99e0a60467852c79f8c6b17b52c38da9482900b4165236224063e512b85ddbb9"
+            },
+            "modrev": 3,
+            "create_revision": 1
+          }
+        ],
+        "/release/provenance": [
+          {
+            "value": {
+              "ref": "p0"
+            },
+            "modrev": 1,
+            "create_revision": 1
+          },
+          {
+            "value": {
+              "ref": "p1"
+            },
+            "modrev": 2,
+            "create_revision": 1
+          }
+        ],
+        "/release_ledger/r1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1",
+                "release_id": "release-demo",
+                "principal": "alice",
+                "target_env": "staging"
+              },
+              "grant": "g1",
+              "req_digest": "997c2d3789880ec7d987e5f7cf14f0bf82361e79a73ad60d7dfbf3fdd533fae5"
+            },
+            "modrev": 2,
+            "create_revision": 2
+          },
+          {
+            "value": {
+              "action": {
+                "request_id": "r1",
+                "release_id": "release-demo",
+                "principal": "alice",
+                "target_env": "staging"
+              },
+              "grant": "g1",
+              "req_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "modrev": 3,
+            "create_revision": 3
+          }
+        ],
+        "/revoked/g1": [
+          {
+            "value": null,
+            "modrev": 0,
+            "create_revision": 0
+          },
+          {
+            "value": {
+              "revoked": true
+            },
+            "modrev": 2,
+            "create_revision": 2
+          }
+        ]
+      },
+      "source": [
+        "csr_spec_v2/contracts/conforma.yaml",
+        "Extra independent state provenance export isolates M4 from authorization."
+      ],
+      "strategies": [
+        "Minimal_Witness"
+      ],
+      "public_fixture_key_utf8": "public-v2-2-test-key"
+    }
+  ]
+}
