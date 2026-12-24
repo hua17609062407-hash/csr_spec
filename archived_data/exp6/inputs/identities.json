@@ -1,0 +1,10 @@
+{
+  "digests": {
+    "D0": "sha256:7032b2795ec6ec4b2fc0c26fe25d591294be8db2fd21bbc7614003f28f75df06",
+    "D1": "sha256:4159ac1827772a4efbd2143383abdac6b1e3bacd670b98b2e1dc66503f088778"
+  },
+  "public_keys_sha256": {
+    "rotated": "c65c0a31d9b404c353d4bf5f3cfee6debb9218195eaf975b4174f426d28bc646",
+    "trusted": "bd78d6341b399bb3597690ba50d69ab1c251fa3d5de168afa2e458d2be4771bd"
+  }
+}

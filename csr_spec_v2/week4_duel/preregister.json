@@ -1,0 +1,27 @@
+{
+  "correctness": {
+    "source": "Every Exp 4 official trace plus the frozen rollback and safety controls, all Kargo and Sigstore Pass 1 inputs, and both nested race pairs.",
+    "arms": ["CSR-Spec v2 flat", "Handwritten_FlatCache", "FullReverify_Correct"],
+    "measure": "Outcome, normalized physical read set, normalized lock keys, actual CAS receipt and ledger effect. Compare outcomes and lock/read behavior separately.",
+    "kargo": "Use the corrected factual longestSoak projection for all arms, keep both ongoing soaks as abstentions."
+  },
+  "maintenance": [
+    {"id": "m01", "change": "Add one Kargo OneOf upstream", "new_dependency": "upstream3"},
+    {"id": "m02", "change": "Add third authority to Sigstore policy 1", "new_dependency": "authority3"},
+    {"id": "m03", "change": "Replace exact configuration with bounded replica scope", "new_dependency": "scope"},
+    {"id": "m04", "change": "Require an independent AWS maintenance window", "new_dependency": "maintenance"},
+    {"id": "m05", "change": "Change approval from multi-use to single-use", "new_dependency": "spent"},
+    {"id": "m06", "change": "Switch artifact from issuance revision to content identity", "new_dependency": null},
+    {"id": "m07", "change": "Raise completed soak requirement", "new_dependency": null},
+    {"id": "m08", "change": "Add namespace to an existing numeric envelope", "new_dependency": null}
+  ],
+  "latency": {
+    "projects": ["Conforma", "Kargo", "Sigstore"],
+    "replicates": 4,
+    "states": ["stable_a", "stable_a", "losing_branch_changed", "stable_b", "winning_evidence_invalid", "stable_negative"],
+    "repeated_validation": "A real invocation or predicate evaluation whose versioned identity was already evaluated within the same arm and replicate. Native tool and local predicate counters reported separately.",
+    "conforma": "Real local Conforma and Bandit tools, pinned OCI references, signed receipt and etcd submission. No artificial sleeps. Bandit scans test Python source and its stage is tracked separately.",
+    "kargo_sigstore": "Replay sealed upstream evidence into real etcd and invoke real CSR/Python gates; time excludes native Go generation and its native verifier stubs.",
+    "latency_window": "Wall-clock verifier/cache evaluation through observed commit receipt. Excludes setup and controlled state-update setup."
+  }
+}

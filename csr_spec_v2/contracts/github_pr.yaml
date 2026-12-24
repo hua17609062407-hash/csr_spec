@@ -1,0 +1,72 @@
+contract_id: github_pr
+schema_version: csr-spec-v2
+state_keys:
+  artifact:
+    etcd_key: /artifact/app
+    observability: external_mirrored
+    max_sync_lag_note: The publisher synchronizes the upstream artifact before the snapshot. etcd only locks its local
+      mirror.
+  policy:
+    etcd_key: /policy/ver
+    observability: etcd_native_linearizable
+  clock:
+    etcd_key: /clock
+    observability: etcd_native_linearizable
+  review:
+    etcd_key: /review/basis
+    observability: etcd_native_linearizable
+  head:
+    etcd_key: /release/head
+    observability: external_mirrored
+    max_sync_lag_note: The reviewed source selector is mirrored before the snapshot.
+predicates:
+  policy_pinned:
+    kind: issuance_revision
+    state_ref: policy
+    pinned_from: grant.versions.policy
+  time_window:
+    kind: runtime_predicate
+    state_ref: clock
+    expr: grant.valid_from <= value < grant.expires_at
+  review_current:
+    kind: runtime_predicate
+    state_ref: review
+    expr: value.issuer_event == 'approved' and value.dismissed == false
+  reviewed_artifact:
+    kind: content_identity
+    state_ref: artifact
+    expected_from: evidence.artifact_digest
+    value_field: content
+    digest_representation: canonical_json
+  subject_matches:
+    kind: runtime_predicate
+    state_ref: review
+    expr: request.object_id == value.object_id and request.environment == value.environment and request.actor == value.actor
+  same_review_subject:
+    kind: runtime_predicate
+    expr: request.object_id == grant.basis.object_id and request.environment == grant.basis.environment and request.actor
+      == grant.basis.actor
+  head_matches:
+    kind: runtime_predicate
+    state_ref: head
+    expr: value == request.binding.head
+justification:
+  all_of:
+  - ref: policy_pinned
+  - ref: time_window
+  - ref: review_current
+  - ref: reviewed_artifact
+  - ref: subject_matches
+  - ref: same_review_subject
+  - ref: head_matches
+consumption:
+  mode: single_use
+  key_template: /single_use/{grant.id}
+idempotency:
+  mode: body_digest
+  ledger_key_template: /release_ledger/{request.request_id}
+  body_digest_fields:
+  - object_id
+  - environment
+  - actor
+  - binding

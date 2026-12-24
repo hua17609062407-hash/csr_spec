@@ -1,0 +1,59 @@
+contract_id: conforma
+schema_version: csr-spec-v2
+state_keys:
+  artifact:
+    etcd_key: /artifact/app
+    observability: external_mirrored
+    max_sync_lag_note: The publisher synchronizes the upstream artifact before the snapshot. etcd only locks its local
+      mirror.
+  policy:
+    etcd_key: /policy/ver
+    observability: etcd_native_linearizable
+  receipt:
+    etcd_key: /verification_receipts/{request.request_id}
+    observability: etcd_native_linearizable
+predicates:
+  receipt_success:
+    kind: runtime_predicate
+    expr: evidence.ec_success == true and evidence.ec_exit_code == 0 and evidence.request_id == request.request_id
+  same_artifact:
+    kind: content_identity
+    state_ref: artifact
+    expected_from: evidence.resolved_digest
+    value_field: digest
+    digest_representation: sha256
+  same_policy:
+    kind: runtime_predicate
+    state_ref: policy
+    expr: value.policy_sha256 == evidence.policy_sha256
+  same_public_key:
+    kind: runtime_predicate
+    state_ref: policy
+    expr: value.public_key_sha256 == evidence.public_key_sha256
+justification:
+  all_of:
+  - ref: receipt_success
+  - ref: same_artifact
+  - ref: same_policy
+  - ref: same_public_key
+consumption:
+  mode: multi_use
+idempotency:
+  mode: body_digest
+  ledger_key_template: /release_ledger/{request.request_id}
+  body_digest_fields:
+  - release_id
+  - principal
+  - target_env
+  - artifact_id
+  - config_id
+  - window
+grant_key_template: null
+evidence_from: receipt
+evidence_authentication: hmac_sha256
+ledger_fields:
+  resolved_digest: evidence.resolved_digest
+  immutable_image: evidence.immutable_image
+  raw_ec_json_sha256: evidence.raw_ec_json_sha256
+  policy_sha256: evidence.policy_sha256
+  public_key_sha256: evidence.public_key_sha256

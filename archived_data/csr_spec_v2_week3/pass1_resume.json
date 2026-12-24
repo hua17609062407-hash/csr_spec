@@ -1,0 +1,1 @@
+{"at_utc":"2026-12-04T07:41:52.168752+00:00","change":"Supply required request identifier to controlled etcd state read; all normal decisions are preserved.","new_source_sha256":"9318c0c4c27513df505f14444811aee98901320ddb33154b0f5326cb9d0ee2a8","preserved_raw_prefix_bytes":716643,"preserved_raw_prefix_sha256":"ee6ad202e477e70ba54c517c2c45c4d364b7344c45ea5aaa234750f044e0db1c"}

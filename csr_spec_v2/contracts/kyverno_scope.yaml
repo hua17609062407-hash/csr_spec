@@ -1,0 +1,67 @@
+contract_id: kyverno_scope
+schema_version: csr-spec-v2
+state_keys:
+  config:
+    etcd_key: /config/demo
+    observability: etcd_native_linearizable
+  policy:
+    etcd_key: /policy/ver
+    observability: etcd_native_linearizable
+  clock:
+    etcd_key: /clock
+    observability: etcd_native_linearizable
+  baseline:
+    etcd_key: /admission/base_limit
+    observability: etcd_native_linearizable
+  exception:
+    etcd_key: /admission/exception
+    observability: etcd_native_linearizable
+predicates:
+  time_window:
+    kind: runtime_predicate
+    state_ref: clock
+    expr: grant.valid_from <= value < grant.expires_at
+  policy_unchanged:
+    kind: issuance_revision
+    state_ref: policy
+    pinned_from: grant.versions.policy
+  base_rule:
+    kind: runtime_predicate
+    state_ref: baseline
+    expr: state.config.replicas <= value.max_replicas
+  exception_current:
+    kind: runtime_predicate
+    state_ref: exception
+    expr: value.enabled == true
+  inside_exception:
+    kind: scoped_envelope
+    state_ref: config
+    constraints:
+    - field: replicas
+      op: <=
+      limit_from: grant.limits.max_replicas
+    - field: namespace
+      op: in
+      limit_from: grant.limits.allowed_namespaces
+justification:
+  all_of:
+  - ref: time_window
+  - ref: policy_unchanged
+  - any_of:
+    - ref: base_rule
+    - all_of:
+      - ref: exception_current
+      - ref: inside_exception
+consumption:
+  mode: single_use
+  key_template: /single_use/{grant.id}
+idempotency:
+  mode: body_digest
+  ledger_key_template: /release_ledger/{request.request_id}
+  body_digest_fields:
+  - release_id
+  - principal
+  - target_env
+  - artifact_id
+  - config_id
+  - window

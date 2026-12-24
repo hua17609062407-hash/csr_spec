@@ -1,0 +1,16 @@
+{
+  "K01_initial": {"case": "K01", "report": "pass", "admission": "allow", "basis": "Signed D0 is selected by the tag and the configured key verifies it."},
+  "K01_changed": {"case": "K01", "report": "fail", "admission": "deny", "basis": "Unsigned D1 is selected by the same tag under the same enforce policy."},
+  "K01_restored": {"case": "K01", "report": "pass", "admission": "allow", "basis": "The same tag resolves back to the signed D0 under the same key."},
+  "K02_rotated": {"case": "K02", "report": "fail", "admission": "deny", "basis": "The unchanged D0 signature was issued by a key other than the newly required key."},
+  "K03_staging_4": {"case": "K03", "report": "skip", "admission": "allow", "basis": "The named exception matches the staging namespace and the new replica count."},
+  "K03_staging_5": {"case": "K03", "report": "skip", "admission": "allow", "basis": "The exception uses an inclusive five-replica bound."},
+  "K04_staging_8": {"case": "K04", "report": "fail", "admission": "deny", "basis": "The replica count exceeds the exception bound and the enforcing policy rejects it."},
+  "K04_prod_4": {"case": "K04", "report": "fail", "admission": "deny", "basis": "The exception does not apply in prod and four exceeds the base rule."},
+  "K05_initial_open": {"case": "K05", "report": "skip", "admission": "allow", "basis": "The deny rule's CLOSED precondition is false."},
+  "K05_closed": {"case": "K05", "report": "fail", "admission": "deny", "basis": "The current value is CLOSED and the deny rule is enforced."},
+  "K05_reopened": {"case": "K05", "report": "skip", "admission": "allow", "basis": "The same candidate and policy re-evaluate against a reopened window."},
+  "K06_repeat_1": {"case": "K06", "report": "skip", "admission": "allow", "basis": "A per-invocation exception result establishes no consumption count."},
+  "K06_repeat_2": {"case": "K06", "report": "skip", "admission": "allow", "basis": "Repeating an admission predicate gives no information about a grant ledger."},
+  "K06_multiplicity": {"case": "K06", "admission": "AMBIGUOUS", "basis": "The official inputs and report do not define a durable consumption or idempotency contract."}
+}

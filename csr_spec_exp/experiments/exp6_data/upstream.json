@@ -1,0 +1,26 @@
+{
+  "K01": {
+    "fact": "A verifyImages rule verifies the signature of a matching OCI image. mutateDigest resolves a tag to an immutable digest and verifyDigest enforces the digest. The fixture signs D0 once and leaves D1 unsigned.",
+    "urls": ["https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/overview/", "https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/sigstore/"]
+  },
+  "K02": {
+    "fact": "The public key specified by the rule must verify signatures. The fixture replaces that key with an independent key while keeping the image and its signature unchanged.",
+    "urls": ["https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/sigstore/"]
+  },
+  "K03": {
+    "fact": "A PolicyException bypasses the named policy rule only for matching resources which satisfy its conditions. In the fixture, an unchanged exception targets staging Deployments with replicas <= 5, and the underlying validation rejects replicas > 3.",
+    "urls": ["https://release-1-18-0.kyverno.io/docs/guides/exceptions/", "https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/"]
+  },
+  "K04": {
+    "fact": "The unchanged exception does not match staging with more than five replicas or a Deployment outside staging. The enforcement rule still rejects replica counts above three there.",
+    "urls": ["https://release-1-18-0.kyverno.io/docs/guides/exceptions/", "https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/"]
+  },
+  "K05": {
+    "fact": "A rule with unmet preconditions is skipped. The fixture denies if the current release-window ConfigMap says CLOSED. CLI Values supplies the external ConfigMap data without a cluster. The policy and the candidate Deployment do not change when the window changes.",
+    "urls": ["https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/preconditions/", "https://release-1-18-0.kyverno.io/docs/subprojects/kyverno-cli/"]
+  },
+  "K06": {
+    "fact": "The documented Kyverno admission and PolicyException interfaces describe per-resource policy evaluation and scope. They do not specify a release-grant ID, an atomic grant-consumption ledger, a consumption count per grant or same-token receipt semantics.",
+    "urls": ["https://release-1-18-0.kyverno.io/docs/introduction/how-kyverno-works/", "https://release-1-18-0.kyverno.io/docs/guides/exceptions/", "https://release-1-18-0.kyverno.io/docs/subprojects/kyverno-cli/"]
+  }
+}

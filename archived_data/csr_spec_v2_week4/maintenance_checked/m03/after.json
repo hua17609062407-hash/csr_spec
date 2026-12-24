@@ -1,0 +1,31 @@
+{
+  "contract_id": "evolution",
+  "schema_version": "csr-spec-v2",
+  "grant_key_template": null,
+  "state_keys": {
+    "configuration": {
+      "etcd_key": "/change/configuration",
+      "observability": "etcd_native_linearizable"
+    },
+    "scope": {
+      "etcd_key": "/change/scope",
+      "observability": "etcd_native_linearizable"
+    }
+  },
+  "predicates": {
+    "scoped": {
+      "kind": "runtime_predicate",
+      "state_ref": "configuration",
+      "expr": "value <= state.scope"
+    }
+  },
+  "justification": {
+    "ref": "scoped"
+  },
+  "consumption": {
+    "mode": "multi_use"
+  },
+  "idempotency": {
+    "mode": "unspecified"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "example",
+    "namespace": "staging"
+  },
+  "spec": {
+    "containers": [
+      {
+        "image": "127.0.0.1:5000/csr-exp6/app:release",
+        "name": "app"
+      }
+    ]
+  }
+}

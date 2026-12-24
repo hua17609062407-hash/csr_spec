@@ -1,0 +1,94 @@
+contract_id: exp2_C_SS
+schema_version: csr-spec-v2
+state_keys:
+  clock:
+    etcd_key: /clock
+    observability: etcd_native_linearizable
+  artifact:
+    etcd_key: /artifact/app
+    observability: etcd_native_linearizable
+  policy:
+    etcd_key: /policy/ver
+    observability: etcd_native_linearizable
+  acl:
+    etcd_key: /acl/{request.target_env}
+    observability: etcd_native_linearizable
+  config:
+    etcd_key: /config/demo
+    observability: etcd_native_linearizable
+predicates:
+  time_window:
+    kind: runtime_predicate
+    state_ref: clock
+    expr: grant.valid_from <= value < grant.expires_at
+  target_matches:
+    kind: runtime_predicate
+    expr: grant.contract == 'C_SS' and request.release_id == grant.target.release_id and request.principal == grant.target.principal
+      and request.target_env == grant.target.target_env and request.artifact_id == grant.target.artifact_id and request.config_id
+      == grant.target.config_id and request.window == grant.target.window
+  policy_allows:
+    kind: runtime_predicate
+    state_ref: policy
+    expr: value.releases_enabled == true
+  principal_is_listed:
+    kind: runtime_predicate
+    state_ref: acl
+    expr: request.principal in value.principals
+  configuration_valid:
+    kind: runtime_predicate
+    state_ref: config
+    expr: is_int(value.replicas) and is_int(value.cpu_limit) and is_array(value.egress) and value.replicas >= 1 and value.cpu_limit >= 1
+  artifact_clean:
+    kind: runtime_predicate
+    state_ref: artifact
+    expr: value.clean == true
+  artifact_pinned:
+    kind: issuance_revision
+    state_ref: artifact
+    pinned_from: grant.versions.artifact
+  policy_pinned:
+    kind: issuance_revision
+    state_ref: policy
+    pinned_from: grant.versions.policy
+  acl_pinned:
+    kind: issuance_revision
+    state_ref: acl
+    pinned_from: grant.versions.acl
+  configuration_contract:
+    kind: scoped_envelope
+    state_ref: config
+    constraints:
+    - field: replicas
+      op: <=
+      limit_from: grant.limits.replicas
+    - field: cpu_limit
+      op: <=
+      limit_from: grant.limits.cpu_limit
+    - field: egress
+      op: subset_of
+      limit_from: grant.limits.egress
+justification:
+  all_of:
+  - ref: time_window
+  - ref: target_matches
+  - ref: policy_allows
+  - ref: principal_is_listed
+  - ref: configuration_valid
+  - ref: artifact_clean
+  - ref: artifact_pinned
+  - ref: policy_pinned
+  - ref: acl_pinned
+  - ref: configuration_contract
+consumption:
+  mode: single_use
+  key_template: /single_use/{grant.id}
+idempotency:
+  mode: body_digest
+  ledger_key_template: /release_ledger/{request.request_id}
+  body_digest_fields:
+  - release_id
+  - principal
+  - target_env
+  - artifact_id
+  - config_id
+  - window
