@@ -1,0 +1,294 @@
+{
+  "C2": {
+    "contract": {
+      "consumption": {
+        "key_template": "/single_use/{grant.id}",
+        "mode": "single_use"
+      },
+      "contract_id": "C2_Scoped_SingleUse",
+      "idempotency": {
+        "body_digest_fields": [
+          "release_id",
+          "principal",
+          "target_env",
+          "artifact_id",
+          "config_id",
+          "window"
+        ],
+        "ledger_key_template": "/release_ledger/{request.request_id}",
+        "mode": "body_digest"
+      },
+      "justification": {
+        "all_of": [
+          {
+            "ref": "time_window"
+          },
+          {
+            "ref": "policy_unchanged"
+          },
+          {
+            "any_of": [
+              {
+                "ref": "base_rule"
+              },
+              {
+                "all_of": [
+                  {
+                    "ref": "exception_current"
+                  },
+                  {
+                    "ref": "inside_exception"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "base_rule": {
+          "expr": "state.config.replicas <= value.max_replicas",
+          "kind": "runtime_predicate",
+          "state_ref": "baseline"
+        },
+        "exception_current": {
+          "expr": "value.enabled == true",
+          "kind": "runtime_predicate",
+          "state_ref": "exception"
+        },
+        "inside_exception": {
+          "constraints": [
+            {
+              "field": "replicas",
+              "limit_from": "grant.limits.max_replicas",
+              "op": "<="
+            },
+            {
+              "field": "namespace",
+              "limit_from": "grant.limits.allowed_namespaces",
+              "op": "in"
+            }
+          ],
+          "kind": "scoped_envelope",
+          "state_ref": "config"
+        },
+        "policy_unchanged": {
+          "kind": "issuance_revision",
+          "pinned_from": "grant.versions.policy",
+          "state_ref": "policy"
+        },
+        "time_window": {
+          "expr": "grant.valid_from <= value < grant.expires_at",
+          "kind": "runtime_predicate",
+          "state_ref": "clock"
+        }
+      },
+      "schema_version": "csr-spec-v2",
+      "state_keys": {
+        "baseline": {
+          "etcd_key": "/admission/base_limit",
+          "observability": "etcd_native_linearizable"
+        },
+        "clock": {
+          "etcd_key": "/clock",
+          "observability": "etcd_native_linearizable"
+        },
+        "config": {
+          "etcd_key": "/config/demo",
+          "observability": "etcd_native_linearizable"
+        },
+        "exception": {
+          "etcd_key": "/admission/exception",
+          "observability": "etcd_native_linearizable"
+        },
+        "policy": {
+          "etcd_key": "/policy/ver",
+          "observability": "etcd_native_linearizable"
+        }
+      }
+    }
+  },
+  "K014": {
+    "contract": {
+      "consumption": {
+        "mode": "unspecified"
+      },
+      "contract_id": "kargo_6636852bc7ef9d4e",
+      "grant_key_template": null,
+      "idempotency": {
+        "mode": "unspecified"
+      },
+      "justification": {
+        "all_of": [
+          {
+            "ref": "stage_definition"
+          },
+          {
+            "ref": "same_project"
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  {
+                    "ref": "source_0_origin"
+                  },
+                  {
+                    "any_of": [
+                      {
+                        "ref": "source_0_approval"
+                      },
+                      {
+                        "ref": "source_0_direct"
+                      },
+                      {
+                        "any_of": [
+                          {
+                            "ref": "source_0_verified_0"
+                          },
+                          {
+                            "ref": "source_0_verified_1"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "same_project": {
+          "expr": "value.present == true and state.freight.present == true and value.namespace == state.freight.namespace",
+          "kind": "runtime_predicate",
+          "state_ref": "stage"
+        },
+        "source_0_approval": {
+          "expr": "state.stage.name in value.approved_stages",
+          "kind": "runtime_predicate",
+          "state_ref": "approval"
+        },
+        "source_0_direct": {
+          "expr": "false",
+          "kind": "runtime_predicate",
+          "state_ref": "stage"
+        },
+        "source_0_origin": {
+          "expr": "value.origin.kind == 'Warehouse' and value.origin.name == 'warehouse'",
+          "kind": "runtime_predicate",
+          "state_ref": "freight"
+        },
+        "source_0_verified_0": {
+          "expr": "'upstream-a' in value.verified_stages",
+          "kind": "runtime_predicate",
+          "state_ref": "upstream_0"
+        },
+        "source_0_verified_1": {
+          "expr": "'upstream-b' in value.verified_stages",
+          "kind": "runtime_predicate",
+          "state_ref": "upstream_1"
+        },
+        "stage_definition": {
+          "expr": "value == request.stage_definition",
+          "kind": "runtime_predicate",
+          "state_ref": "stage"
+        }
+      },
+      "schema_version": "csr-spec-v2",
+      "state_keys": {
+        "approval": {
+          "etcd_key": "/kargo/approved",
+          "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors.",
+          "observability": "external_mirrored"
+        },
+        "freight": {
+          "etcd_key": "/kargo/freight",
+          "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors.",
+          "observability": "external_mirrored"
+        },
+        "provenance": {
+          "etcd_key": "/release/provenance_ref",
+          "observability": "etcd_native_linearizable"
+        },
+        "stage": {
+          "etcd_key": "/kargo/stage",
+          "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors.",
+          "observability": "external_mirrored"
+        },
+        "upstream_0": {
+          "etcd_key": "/kargo/upstream/u0",
+          "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors.",
+          "observability": "external_mirrored"
+        },
+        "upstream_1": {
+          "etcd_key": "/kargo/upstream/u1",
+          "max_sync_lag_note": "External Kargo fields are copied into the same etcd namespace. The transaction locks only the observed mirrors.",
+          "observability": "external_mirrored"
+        }
+      }
+    },
+    "exports": {
+      "promotion_basis": [
+        {
+          "basis": {
+            "kind": "approval",
+            "stages": [
+              "prod"
+            ]
+          },
+          "when": [
+            "source_0_origin",
+            "source_0_approval"
+          ]
+        },
+        {
+          "basis": {
+            "kind": "direct",
+            "stages": []
+          },
+          "when": [
+            "source_0_origin",
+            "source_0_direct"
+          ]
+        },
+        {
+          "basis": {
+            "kind": "verified",
+            "stages": [
+              "upstream-a"
+            ]
+          },
+          "observation_keys": [
+            "/kargo/upstream/u0"
+          ],
+          "when": [
+            "source_0_origin",
+            "source_0_verified_0"
+          ]
+        },
+        {
+          "basis": {
+            "kind": "verified",
+            "stages": [
+              "upstream-b"
+            ]
+          },
+          "observation_keys": [
+            "/kargo/upstream/u1"
+          ],
+          "when": [
+            "source_0_origin",
+            "source_0_verified_1"
+          ]
+        }
+      ],
+      "provenance_ref": {
+        "field": "ref",
+        "key": "/release/provenance_ref",
+        "origin": "constructed_external_export"
+      }
+    }
+  }
+}

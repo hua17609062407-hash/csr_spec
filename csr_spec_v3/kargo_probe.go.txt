@@ -1,0 +1,25 @@
+package v1alpha1
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "testing"
+)
+
+func TestCSRSpecV3Native(t *testing.T) {
+    var cases []struct {
+        ID string
+        Stage *Stage
+        Freight *Freight
+    }
+    input, err := os.ReadFile(os.Getenv("CSR_V3_PROBE_INPUT"))
+    if err != nil { t.Fatal(err) }
+    if err = json.Unmarshal(input, &cases); err != nil { t.Fatal(err) }
+    for _, tc := range cases {
+        result, err := json.Marshal(map[string]any{"id":tc.ID,
+            "allowed":tc.Stage.IsFreightAvailable(tc.Freight)})
+        if err != nil { t.Fatal(err) }
+        fmt.Println("CSR_V3_KARGO " + string(result))
+    }
+}

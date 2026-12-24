@@ -1,0 +1,45 @@
+func TestCSRSpecV3Native(t *testing.T) {
+    type authority struct { ID string; Verified bool }
+    type group struct { ID, Mode string; Authorities []authority }
+    type specimen struct { ID, NoMatch string; Groups []group }
+    var specimens []specimen
+    input, err := os.ReadFile(os.Getenv("CSR_V3_PROBE_INPUT"))
+    if err != nil { t.Fatal(err) }
+    if err = json.Unmarshal(input, &specimens); err != nil { t.Fatal(err) }
+    ref := name.MustParseReference("registry.invalid/demo/release@sha256:be5d77c62dbe7fedfb0a4e5ec2f91078080800ab1f18358e5f31fcc8faa023c4")
+    for _, spec := range specimens {
+        ctx := context.Background()
+        pols := &config.ImagePolicyConfig{Policies: map[string]webhookcip.ClusterImagePolicy{}}
+        for _, g := range spec.Groups {
+            p := webhookcip.ClusterImagePolicy{Mode:g.Mode, Images:[]v1alpha1.ImagePattern{{Glob:"registry.invalid/demo/*"}}}
+            for _, a := range g.Authorities {
+                action := "fail"
+                if a.Verified { action = "pass" }
+                p.Authorities = append(p.Authorities, webhookcip.Authority{Name:a.ID, Static:&webhookcip.StaticRef{Action:action}})
+            }
+            pols.Policies[g.ID] = p
+        }
+        ctx = config.ToContext(ctx, &config.Config{ImagePolicyConfig:pols})
+        ctx = policycontrollerconfig.ToContext(ctx, &policycontrollerconfig.PolicyControllerConfig{NoMatchPolicy:spec.NoMatch})
+        kc, err := k8schain.NewNoClient(ctx)
+        if err != nil { t.Fatal(err) }
+        fields := (&Validator{}).validateContainerImage(ctx, ref.String(), "default", "containers", 0, "Pod", "v1", nil, kc)
+        allowed := fields == nil || fields.Filter(apis.ErrorLevel) == nil
+        warnings := []string{}
+        if fields != nil {
+            if warn := fields.Filter(apis.WarningLevel); warn != nil { warnings = append(warnings, warn.Error()) }
+        }
+        statuses := map[string]any{}
+        for id, p := range pols.Policies {
+            result, errs := ValidatePolicy(ToContext(ctx, &NoCache{}), "default", ref, p, kc)
+            reasons := []string{}
+            for _, e := range errs { reasons = append(reasons, e.Error()) }
+            statuses[id] = map[string]any{"verified":result != nil && len(result.AuthorityMatches) > 0, "reasons":reasons}
+        }
+        bytes, err := json.Marshal(map[string]any{"id":spec.ID, "allowed":allowed,
+            "warnings":warnings, "per_policy":statuses,
+            "native_container_return":"*apis.FieldError", "native_policy_return":"(*PolicyResult, []error)"})
+        if err != nil { t.Fatal(err) }
+        fmt.Println("CSR_V3_SIGSTORE " + string(bytes))
+    }
+}
